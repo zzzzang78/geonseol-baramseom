@@ -24,7 +24,7 @@ h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0}
 h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0 0 10px}
 h3{font-size:21px;margin:0 0 6px}
 button{cursor:pointer;border:0;font-size:18px;color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 26px;border-radius:999px;background:var(--yel);color:var(--ink);box-shadow:0 4px 0 #D6A72F;transition:transform .08s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:10px 26px;border-radius:999px;background:var(--yel);color:var(--ink);box-shadow:0 4px 0 #D6A72F;transition:transform .08s;text-decoration:none}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #D6A72F}
 .btn.sea{background:var(--sea);color:#fff;box-shadow:0 4px 0 #4E8C91}
 .btn.ghost{background:var(--card);box-shadow:0 0 0 2px var(--line) inset}
@@ -48,7 +48,8 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .title-in p{font-size:19px;max-width:30em}
 .title-kong{width:min(100%,360px);justify-self:center;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
-.tlink{position:absolute;right:18px;bottom:14px;background:none;font-size:15px;color:var(--ink2);text-decoration:underline;font-family:"Gowun Dodum"}
+.tlink{position:fixed;right:18px;bottom:14px;z-index:5;background:rgba(255,253,248,.92);border-radius:999px;padding:6px 16px;box-shadow:0 0 0 2px var(--line) inset;font-size:15px;color:var(--ink2);text-decoration:none;font-family:"Gowun Dodum"}
+.tlink:hover{color:var(--ink);box-shadow:0 0 0 2px var(--sea) inset}
 /* hud */
 .hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
 .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border-radius:999px;padding:7px 15px;box-shadow:0 0 0 2px var(--line) inset;font-family:Jua;font-size:18px;white-space:nowrap}
@@ -123,7 +124,7 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .frame.pushed .tri{animation:shake .4s}
 .cnt{font-size:14px;color:var(--ink2);text-align:right;margin-top:4px}
 .err{color:#B5452F;font-size:15px;margin-top:6px}
-.toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:Jua;font-size:19px;padding:10px 22px;border-radius:999px;z-index:50;animation:toast 1.8s forwards;pointer-events:none;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:Jua;font-size:19px;padding:10px 22px;border-radius:999px;z-index:50;animation:toast 1.8s forwards;pointer-events:none;white-space:nowrap}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 .modal{position:fixed;inset:0;background:rgba(60,45,35,.45);display:grid;place-items:center;padding:20px;z-index:40}
 .modal .card{max-width:560px;width:100%;max-height:86vh;overflow:auto}
@@ -151,6 +152,8 @@ textarea{min-height:130px;resize:vertical;line-height:1.6}
 .members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 label.lb{display:block;font-family:Jua;font-size:18px;margin:16px 0 6px}
 /* teacher */
+.tlogin{min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--sea2)}
+.tlogin .card{max-width:480px;width:100%}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .tabs button{border-radius:999px;padding:9px 20px;background:var(--card);box-shadow:0 0 0 2px var(--line) inset;font-size:18px}
 .tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
@@ -209,6 +212,116 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--yel2)}
 .ans{outline:3px dashed var(--green);outline-offset:-7px}
 @media(max-width:760px){.stage{grid-template-columns:1fr}.kongbox{position:static;display:flex;align-items:center;gap:12px;text-align:left}.kongbox img{width:110px}.bubble:before,.bubble:after{display:none}.title-in{grid-template-columns:1fr;text-align:center}.title-kong{width:220px;grid-row:1}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cls-row{grid-template-columns:1fr}.slider{grid-template-columns:1fr 60px}.slider span{grid-column:1/-1}.detail dl{grid-template-columns:1fr}.members{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== v2 섬 지도 ===== */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:14px}
+@media(max-width:900px){.mapgrid{grid-template-columns:1fr}}@media(max-width:600px){.mk-n{display:none}}
+.mapbox{position:relative;align-self:start;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 3px var(--ink) inset,0 8px 0 rgba(120,95,70,.12);background:#B7D7DC}
+.mapbox .island{display:block;width:100%;height:auto}
+.mapbox.small{max-width:560px;margin:0 auto}
+.mk{position:absolute;transform:translate(-50%,-70%);background:none;padding:0;display:flex;flex-direction:column;align-items:center;width:clamp(50px,7.2vw,82px);z-index:2}
+.mk img{width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(74,58,50,.35));transition:transform .15s}
+.mk:not(:disabled):hover img{transform:scale(1.08) translateY(-3px)}
+.mk-n{font-size:clamp(11px,1.3vw,14px);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:1px 9px;white-space:nowrap;margin-top:-6px;line-height:1.4}
+.mk.m-idle,.mk.m-lock{opacity:.55;cursor:default}.mk.m-done{opacity:.85;cursor:default}
+.mk.m-now .mk-n{background:var(--yel)}
+.mk.m-now img{animation:bob 1.4s ease-in-out infinite}
+.mk .bang,.mk .mok,.mk .lk{position:absolute;top:-6px;right:2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:Jua;font-size:20px;border:2.5px solid var(--ink)}
+.mk .bang{background:var(--coral);color:#fff;animation:pop 1s infinite alternate}
+.mk .mok{background:var(--green);color:#fff}.mk .lk{background:var(--card);font-size:14px}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.qlog{padding:18px}
+.qlist{list-style:none;margin:12px 0;padding:0;display:grid;gap:4px}
+.qlist li{display:grid;grid-template-columns:24px 1fr;font-size:15px;color:var(--ink2);line-height:1.3;padding:5px 6px;border-radius:10px}
+.qlist li small{grid-column:2;font-size:12px}
+.qlist li.a{background:var(--yel2);color:var(--ink);font-family:Jua}.qlist li.d{text-decoration:line-through;opacity:.6}
+.qcard{text-align:center;max-width:560px;margin:30px auto;animation:pop .35s}
+.qcard img{width:170px;display:block;margin:0 auto 6px}
+.qprog{height:8px;border-radius:9px;background:var(--line);margin:4px 0 12px;overflow:hidden}.qprog i{display:block;height:100%;background:var(--sea);transition:width .4s}
+.bar.mini{height:6px;margin-top:4px}
+/* 효과 */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+.shake{animation:shake .35s}
+@media(prefers-reduced-motion:reduce){.confetti,.mk.m-now img,.mk .bang{animation:none!important}.confetti{display:none}}
+/* 드래그 */
+[data-drag]{touch-action:none;user-select:none}
+.dghost{position:fixed;z-index:98;pointer-events:none;opacity:.9;transform:rotate(-3deg) scale(1.05);box-shadow:0 10px 20px rgba(74,58,50,.25)}
+.dragging{opacity:.35}
+.picked{outline:3px solid var(--coral);outline-offset:2px}
+.buildgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.buildgrid{grid-template-columns:1fr}}
+.bp{background:var(--sea2);border-radius:18px;padding:6px}
+.house{width:100%;display:block}
+.slot rect,.bslot rect{fill:rgba(255,253,248,.35);stroke:var(--ink2);stroke-width:2.5;stroke-dasharray:8 6}
+.slot text,.bslot text{font-family:Jua;font-size:17px;fill:var(--ink2)}
+.slot.act rect{fill:rgba(243,198,75,.35);}.bslot.act rect{fill:rgba(243,198,75,.14)}.slot.act rect,.bslot.act rect{stroke:var(--coral);stroke-width:3.5;animation:pulse 1s infinite alternate}
+.slot.act text,.bslot.act text{fill:var(--ink)}
+.slot.fill rect,.bslot.fill rect{fill:none;stroke:none}
+.slot.hover rect,.bslot.hover rect{fill:rgba(125,178,107,.45)}
+@keyframes pulse{to{stroke-opacity:.35}}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tray.wide{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin-top:12px}
+.part{background:var(--card);border-radius:14px;box-shadow:0 0 0 2px var(--line) inset,0 3px 0 var(--line);padding:9px 10px;text-align:left;display:flex;flex-direction:column;gap:2px;cursor:grab;font-size:16px}
+.part small{font-family:"Gowun Dodum";font-size:13px;color:var(--ink2);line-height:1.3}
+.part small.need{color:var(--teal)}
+.part:disabled{opacity:.3;cursor:default}
+.pool{min-height:96px;display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-radius:16px;background:var(--sea2);align-items:center}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:700px){.jobs{grid-template-columns:1fr}}
+.job{border:3px dashed var(--line);border-radius:16px;padding:10px;min-height:150px;background:var(--card)}
+.job b{font-family:Jua;font-size:19px;display:block}.job small{color:var(--ink2)}
+.job.hover,.pool.hover{border-color:var(--green);background:var(--green2)}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tok{background:#fff;border-radius:14px;box-shadow:0 0 0 2px var(--line) inset;padding:4px 6px;display:flex;flex-direction:column;align-items:center;width:84px;cursor:grab;font-size:13px}
+.tok img{width:58px;height:58px;object-fit:contain;pointer-events:none}
+.workbar{height:14px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0}.workbar i{display:block;height:100%;background:var(--yel);animation:grow .9s linear forwards}
+@keyframes grow{from{width:0}to{width:100%}}
+.windbox{position:relative;background:var(--sea2);border-radius:18px;overflow:hidden;max-width:520px;margin:0 auto}
+.windbox .hw{transform-origin:50% 100%}
+.windbox.lv2 .hw{animation:sway 1s ease-in-out infinite}.windbox.lv3 .hw{animation:sway .5s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(.8deg)}}
+.windbox.lv3 .hw{--a:1.6deg}
+.gust{position:absolute;inset:0;pointer-events:none;z-index:2}
+.gust i{position:absolute;left:-30%;height:3px;width:30%;border-radius:3px;background:rgba(255,255,255,.85);animation:gust 1s linear infinite}
+.gust i:nth-child(4n+1){top:18%}.gust i:nth-child(4n+2){top:38%;animation-delay:.3s}.gust i:nth-child(4n+3){top:58%;animation-delay:.55s}.gust i:nth-child(4n){top:76%;animation-delay:.8s}
+@keyframes gust{to{left:110%}}
+.bpc.new{animation:drop .45s cubic-bezier(.3,1.6,.6,1)}@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.bwrap{background:#E8F4F4;border-radius:18px;padding:6px}.bsvg{width:100%;display:block}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.item{background:#fff;border-radius:16px;box-shadow:0 0 0 2px var(--line) inset;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.isvg{width:100%;max-width:130px;height:56px}.isvg svg{width:100%;height:100%}
+.qty{display:flex;align-items:center;gap:10px;margin-top:6px}
+.qty button{width:40px;height:40px;border-radius:50%;background:var(--yel2);font-size:22px;box-shadow:0 0 0 2px var(--line) inset}
+.qty span{font-family:Jua;font-size:20px;min-width:22px}
+.cartbar{position:sticky;bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--yel2);border-radius:18px;padding:10px 14px;margin-top:14px;box-shadow:0 0 0 2px var(--yel) inset}
+.cartbar .sp{flex:1}
+.memo{background:var(--sea2);border-radius:14px;padding:8px 14px;margin-top:6px}
+.memo summary{cursor:pointer;font-family:Jua}
+.memo-in{font-size:14px;line-height:1.7;margin-top:6px}
+.invrow{display:flex;flex-wrap:wrap;gap:6px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:18px auto;max-width:760px}
+.bdg{border-radius:16px;padding:10px;background:var(--line);opacity:.5;text-align:center}
+.bdg b{font-family:Jua;font-size:18px;display:block}.bdg small{font-size:12px;line-height:1.3;display:block}
+.bdg.on{opacity:1;background:var(--yel2);box-shadow:0 0 0 3px var(--yel) inset;animation:pop .4s}
+
+.chip.pred{gap:6px;background:var(--yel2);box-shadow:0 0 0 2px var(--yel) inset;position:relative}
+.chip.pred b{font-family:Jua;font-size:19px}
+.pbar{display:inline-block;width:64px;height:9px;border-radius:9px;background:rgba(74,58,50,.12);overflow:hidden;vertical-align:middle}
+.pbar i{display:block;height:100%;transition:width .6s}
+.dl{position:absolute;right:-6px;top:-14px;font-family:Jua;font-size:14px;padding:1px 7px;border-radius:999px;color:#fff;animation:floatup 1.8s ease-out forwards}
+.dl.up{background:var(--green)}.dl.dn{background:var(--coral)}
+@keyframes floatup{0%{transform:translateY(8px);opacity:0}15%{transform:none;opacity:1}75%{opacity:1}100%{transform:translateY(-10px);opacity:0}}
+.pi{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;margin-top:10px}
+.pi .bar{height:12px}.pt{margin:2px 0 0 120px}
+.rankbox{background:var(--sea2);border-radius:16px;padding:10px 12px;margin:12px 0}
+.rank{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;max-height:230px;overflow:auto}
+.rank li{display:grid;grid-template-columns:26px 1fr auto 52px;gap:6px;align-items:center;font-size:14px;padding:4px 6px;border-radius:10px;background:var(--card)}
+.rank li b{font-family:Jua;text-align:center}.rank li:nth-child(1) b{color:#C9962A}
+.rank li.me{box-shadow:0 0 0 2.5px var(--coral) inset;font-weight:700}
+.rank .rn{font-family:Jua;text-align:right}
+.qdet summary{cursor:pointer}
 </style>
 </head>
 <body>
@@ -220,6 +333,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--yel2)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SET=Object.assign({grade:2,classCount:8},window.GAME_SETTINGS||{});
+const TPAGE=window.GK_PAGE==='teacher';
 // 캐릭터 그림: 기가콩 캐릭터 모음(zzzzang78.github.io/gigakong)에서 불러와요.
 const GK='https://zzzzang78.github.io/gigakong/img/';
 const KMAP={basic:'kong_01_idle',smile:'kong_02_joy',worry:'kong_03_angry',go:'kong_05_go',thumb:'kong_09_thumb',surprise:'kong_10_shock',think:'kong_11_think',hello:'kong_12_hello',idea:'kong_08_idea',fix:'kong_07_fix'};
@@ -255,9 +369,9 @@ const DB={online:false,
  async delTeam(id){if(this.online)await this.F.deleteDoc(this.d('gk1_teams',id));else{const m=this.L('gk1_teams',{});delete m[id];this.S('gk1_teams',m);this.ping()}},
  listenTeams(cls,cb){if(this.online){const F=this.F;return F.onSnapshot(F.query(F.collection(this.db,'gk1_teams'),F.where('cls','==',cls)),s=>cb(s.docs.map(d=>d.data())))}const f=()=>cb(Object.values(this.L('gk1_teams',{})).filter(t=>t.cls===cls));f();addEventListener('gk-local',f);return()=>removeEventListener('gk-local',f)},
  async allTeams(){if(this.online){const s=await this.F.getDocs(this.F.collection(this.db,'gk1_teams'));return s.docs.map(d=>d.data())}return Object.values(this.L('gk1_teams',{}))},
- listenUnlock(cls,cb){if(this.online)return this.F.onSnapshot(this.d('gk1_classes',cls),s=>cb(s.exists()?(s.data().unlocked||1):1));const f=()=>cb(this.L('gk1_unlock',{})[cls]||3);f();addEventListener('gk-local',f);return()=>removeEventListener('gk-local',f)},
- async setUnlock(cls,n){if(this.online)await this.F.setDoc(this.d('gk1_classes',cls),{unlocked:n});else{const m=this.L('gk1_unlock',{});m[cls]=n;this.S('gk1_unlock',m);this.ping()}},
- _end:0
+ listenUnlock(cls,cb){if(this.online)return this.F.onSnapshot(this.d('gk1_classes',cls),s=>cb(s.exists()?(s.data().unlocked||1):1,s.exists()?s.data():{}));const f=()=>cb(this.L('gk1_unlock',{})[cls]||3,{mute:!!this.L('gk1_mute',{})[cls]});f();addEventListener('gk-local',f);return()=>removeEventListener('gk-local',f)},
+ async setMute(cls,v){if(this.online)await this.F.setDoc(this.d('gk1_classes',cls),{mute:v},{merge:true});else{const m=this.L('gk1_mute',{});m[cls]=v;this.S('gk1_mute',m);this.ping()}},
+ async setUnlock(cls,n){if(this.online)await this.F.setDoc(this.d('gk1_classes',cls),{unlocked:n},{merge:true});else{const m=this.L('gk1_unlock',{});m[cls]=n;this.S('gk1_unlock',m);this.ping()}}
 };
 /* 한글로 치든 영문 자판으로 치든 같은 비밀번호가 되도록: 한글 → 두벌식 자판 글자 → 소문자 */
 const GK_CHO='r R s e E f a q Q t T d w W c z x v g'.split(' '),GK_JUNG='k o i O j p u P h hk ho hl y n nj np nl b m ml l'.split(' '),GK_JONG=' r R rt s sw sg e f fr fa fq ft fx fv fg a q qt t T d w c z x v g'.split(' ');
@@ -445,133 +559,6 @@ const CH=[
  {type:'ending'}]}
 ];
 CH.forEach(c=>c.steps.forEach(s=>{if(s.type==='decide')s.opts.forEach(o=>{o.img=PIC[s.key+'_'+o.v]||(s.key==='bridge'?BR[o.v]:'')})}));
-const LABEL={},WQ={};
-const BEST={priority:'정답 없음 · 모둠의 판단 근거를 보세요 (대피소 먼저가 가장 무난)',site:'언덕 위 (단단한 지반, 침수 걱정 없음)',structure:'철근콘크리트가 가장 튼튼 (목구조+가새도 예산 면에서 가능)',brace:'가새를 넣는다 (삼각형 구조)',roof:'경사가 낮은 지붕 + 고정 철물',bridge:'트러스교 최고, 아치교도 좋은 답 (양쪽 암반)'};
-const WEX={problem:'72시간 안에 태풍을 견딜 대피소를 짓고 끊어진 계곡 다리를 이어 주민 120명을 안전하게 지켜야 한다.',material:'바닷가는 습기와 바람이 강하므로 압축에 강한 콘크리트와 인장에 강한 철근을 함께 쓴 철근콘크리트를 쓰겠다.',shelter:'단단한 언덕 위에 철근콘크리트 구조로 짓고 가새로 보강했다. 지붕은 경사를 낮추고 고정 철물로 묶어 태풍 바람을 덜 받게 했다.',bridgeWhy:'계곡 폭이 40m이고 바닥 물살이 세서 교각을 세우기 어렵다. 삼각형 부재로 가볍고 튼튼하며 빨리 조립할 수 있는 트러스교를 골랐다. (양쪽 암반을 활용한 아치교도 좋은 답)',safety:'1. 현장에서는 항상 안전모와 안전화를 착용한다.\n2. 높은 곳에서는 안전대를 건다.\n3. 강풍 경보 때는 높은 곳 작업을 멈추고 자재를 고정한다.',futureWhy:'센서로 다리의 흔들림을 실시간 감시해 위험을 미리 알고, 태양광과 빗물 재활용으로 섬에 부족한 전기와 물을 보충한다.',review:'잘한 점: 단서를 근거로 위치와 다리를 골랐다.\n아쉬운 점: 오답으로 시간을 낭비했다.\n바꿀 점: 예산을 미리 계획해 지붕 보강에 더 쓰겠다.'};
-const SH={priority:'우선순위',site:'대피소 위치',structure:'대피소 구조',brace:'가새 보강',roof:'지붕',bridge:'다리 형식',future:'미래 기술',problem:'문제 정의',material:'재료 선택 근거',shelter:'대피소 소개',bridgeWhy:'다리 선택 이유',safety:'안전 수칙',futureWhy:'미래 기술 활용',review:'평가'};
-CH.forEach(c=>c.steps.forEach(s=>{if(s.type==='decide'){LABEL[s.key]={q:s.q,o:Object.fromEntries(s.opts.map(o=>[o.v,o.t]))}}if(s.type==='write')WQ[s.key]=s.q}));
-const CH_SESS=n=>Math.min(CH.length,n*2);
-
-/* ========== 결과 계산 ========== */
-function calc(S){
- const c=S.choices,r={};
- let sh=({hill:15,beach:9})[c.site]||9;
- sh+=({rc:18,wood:10,brick:8})[c.structure]||8;
- sh+=c.brace==='yes'?6:(c.structure==='rc'?3:0);
- sh+=({low:8,tall:3,flat:1})[c.roof]||1;
- sh+=S.mixGood?3:1;
- const br=({truss:40,arch:38,girder:20,susp:30,cable:30})[c.bridge]||20;
- const sf=S.hazardFirst?10:6;
- let pts=sh+br+sf+Math.max(-10,Math.min(10,S.evPts||0));
- if(S.hours<0)pts-=Math.min(15,Math.ceil(-S.hours/2)*2);
- if(S.budget<0)pts-=Math.min(12,Math.ceil(-S.budget/50)*2);
- r.sh=sh;r.br=br;r.sf=sf;r.pts=Math.max(0,pts);
- r.rescued=Math.max(30,Math.min(120,Math.round(120*r.pts/100)));
- r.ending=r.rescued>=110?'전설의 구조대':r.rescued>=90?'믿음직한 구조대':r.rescued>=65?'아슬아슬 구조대':'다시 도전 구조대';
- return r;
-}
-
-/* ========== 게임 상태 ========== */
-let S=null,cur={},unlocked=3,unsubUnlock=null,saving=false,PV=false;
-const pvh=t=>PV?`<div class="pvhint">${esc(t)}</div>`:'';
-const App={};window.App=App;
-function newState(cls,team,members){return{id:`${cls}__${team.replace(/\//g,'_')}`,cls,team,members,ch:0,step:0,hours:72,budget:1000,choices:{},answers:{},clues:[],qn:0,qf:0,wrong:0,mixGood:false,hazardFirst:false,evPts:0,evUsed:[],evLog:[],evCur:null,speed:[],done:false,rescued:null,ending:null,createdAt:Date.now()}}
-async function save(){if(!S||PV)return;try{await DB.saveTeam(S)}catch(e){toast('저장이 잠시 안 됐어요. 인터넷을 확인해 주세요');console.warn(e)}}
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
-function pen(h=0,b=0,msg){if(h)S.hours-=h;if(b)S.budget-=b;const p=[];if(h)p.push(h>0?`시간 -${h}`:`시간 +${-h}`);if(b)p.push(b>0?`예산 -${b}만`:`예산 +${-b}만`);if(p.length)toast((msg?msg+' ':'')+p.join(' · '))}
-function mark(first){S.qn++;if(first)S.qf++}
-function rate(t){return t.qn?Math.round(t.qf/t.qn*100):0}
-
-/* ========== 화면: 첫 화면 ========== */
-function title(){
- $('#app').innerHTML=`<div class="title">
- <svg class="waves" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 120q100-40 200 0t200 0 200 0 200 0 200 0 200 0V300H0z" fill="#A9D6D8"/><path d="M0 190q100-40 200 0t200 0 200 0 200 0 200 0 200 0V300H0z" fill="#8FC7CB"/></svg>
- <div class="title-in"><div>
-  <span class="badge">기가콩 출동대 · 건설기술</span>
-  <h1>바람섬<br>구조 대작전</h1>
-  <p>태풍이 휩쓸고 간 바람섬. 주민 120명, 남은 시간 72시간.<br>건설기술로 대피소를 짓고 끊어진 다리를 이어 주민을 지켜라!</p>
-  <div class="row" style="margin-top:18px">${DB.failed?'<div class="fb bad"><b>서버에 연결하지 못했어요.</b> 인터넷을 확인하고 새로고침해 주세요. 계속 안 되면 선생님께 알려 주세요.</div>':DB.online?'<button class="btn" onclick="App.join()">출동하기</button>':'<button class="btn" onclick="App.preview()">교사용 미리보기 시작</button><span class="small muted">정답이 모두 표시돼요 · 기록은 저장되지 않아요</span>'}</div>
- </div><img class="title-kong" src="${IMG('hello')}" alt="인사하는 기가콩"></div>
- <button class="tlink" onclick="App.teacher()">선생님 화면</button></div>`;
-}
-
-/* ========== 화면: 입장 ========== */
-let J={cls:null};
-App.join=()=>{
- const cs=Array.from({length:SET.classCount},(_,i)=>i+1);
- $('#app').innerHTML=`<div class="wrap" style="max-width:760px"><div class="card">
- <div class="row" style="justify-content:space-between"><h2>구조대 등록</h2><img src="${IMG('smile')}" alt="" style="width:90px"></div>
- <label class="lb">우리 반</label>
- <div class="classes">${cs.map(c=>`<button class="${J.cls===c?'on':''}" onclick="App.pickCls(${c})">${SET.grade}-${c}반</button>`).join('')}</div>
- <label class="lb" for="tname">구조대 이름 (팀명)</label>
- <input id="tname" maxlength="12" placeholder="예: 번개콩 구조대" autocomplete="off">
- <label class="lb">대원 이름</label>
- <div class="members">${[1,2,3,4,5].map(i=>`<input id="m${i}" maxlength="10" placeholder="대원 ${i}${i===1?' (대장)':''}" autocomplete="off">`).join('')}</div>
- <div id="jerr" class="err"></div>
- <div class="actions"><button class="btn ghost" onclick="App.home()">처음으로</button><button class="btn sea" onclick="App.enter()">출동 준비</button></div>
- </div></div>`;
-};
-App.preview=()=>{tunsub&&tunsub();App.close();PV=true;unlocked=3;S=newState(0,'미리보기',['선생님']);cur={};render()};
-App.pvGo=d=>{const ch=CH[S.ch];if(!ch)return;cur={};if(d>0){if(S.step+1<ch.steps.length)S.step++;else if(S.ch+1<CH.length){S.ch++;S.step=0}}else{if(S.step>0)S.step--;else if(S.ch>0){S.ch--;S.step=CH[S.ch].steps.length-1}}S.done=false;render();window.scrollTo({top:0})};
-App.pvJump=n=>{cur={};S.ch=+n;S.step=0;S.done=false;render()};
-App.home=()=>{if(unsubUnlock){unsubUnlock();unsubUnlock=null}if(cur.tm)clearInterval(cur.tm);document.onkeydown=null;PV=false;S=null;title()};
-App.pickCls=c=>{J.cls=c;document.querySelectorAll('.classes button').forEach((b,i)=>b.classList.toggle('on',i+1===c))};
-App.enter=async()=>{
- const team=$('#tname').value.trim(),mem=[1,2,3,4,5].map(i=>$('#m'+i).value.trim()).filter(Boolean),er=$('#jerr');
- if(!J.cls){er.textContent='우리 반을 먼저 골라 주세요.';return}
- if(!team){er.textContent='구조대 이름을 적어 주세요.';return}
- if(!mem.length){er.textContent='대원 이름을 한 명 이상 적어 주세요.';return}
- er.textContent='확인하는 중…';
- const id=`${J.cls}__${team.replace(/\//g,'_')}`;
- let ex=null;try{ex=await DB.getTeam(id)}catch(e){er.textContent='서버에 연결하지 못했어요. 인터넷을 확인해 주세요.';return}
- if(ex){modal(`<h3>이미 있는 구조대예요</h3><p>${SET.grade}-${J.cls}반 <b>${esc(team)}</b><br>대원: ${esc(ex.members.join(', '))}<br>진행: ${ex.done?'임무 완료':`${ex.ch+1}장 ${esc(CH[Math.min(ex.ch,CH.length-1)].name)}`}</p><p class="muted small">우리 팀이 맞으면 이어서 하고, 아니면 다른 이름을 써 주세요.</p><div class="actions"><button class="btn ghost" onclick="App.close()">다른 이름 쓰기</button><button class="btn sea" id="cont">우리 팀 맞아요</button></div>`);$('#cont').onclick=()=>{App.close();S=ex;start()};er.textContent='';return}
- S=newState(J.cls,team,mem);await save();start();
-};
-function start(){if(unsubUnlock)unsubUnlock();cur={};unsubUnlock=DB.listenUnlock(S.cls,n=>{const was=unlocked;unlocked=n;if(!cur.busy&&(was!==n||!cur.rendered))render()})}
-
-/* ========== 화면: 게임 ========== */
-function hud(){
- const h=S.hours,b=S.budget;
- return `<div class="hud">
- <span class="chip">${ICON.people}${PV?'교사 미리보기':`${SET.grade}-${S.cls} ${esc(S.team)}`}</span>
- <span class="chip ${h<0?'warn':''}">${ICON.clock}${h<0?`${-h}시간 초과`:`${h}시간 남음`}</span>
- <span class="chip ${b<0?'warn':''}">${ICON.coin}${b<0?`${-b}만 원 부족`:`${b}만 원`}</span>
- <span class="sp"></span>
- <div class="prog" aria-label="진행">${CH.map((c,i)=>`<i class="${i<S.ch||S.done?'on':i===S.ch?'now':''}" title="${i+1}장 ${c.name}"></i>`).join('')}</div>
- <button class="chip" onclick="App.notebook()">${ICON.book}단서 수첩</button></div>`;
-}
-App.notebook=()=>{const sp=CH[0].steps.find(s=>s.type==='explore').spots;modal(`<div class="notebook"><h3>단서 수첩</h3>${S.clues.length?S.clues.map(k=>`<div class="clue"><b>${sp[k][0]}</b><br>${sp[k][1]}</div>`).join(''):'<p class="muted">아직 모은 단서가 없어요.</p>'}${Object.keys(S.choices).length?`<h3 style="margin-top:18px">우리가 내린 결정</h3>`+Object.entries(S.choices).filter(([k])=>LABEL[k]).map(([k,v])=>`<div class="clue">${esc(LABEL[k].o[v]||v)}</div>`).join(''):''}<div class="actions"><button class="btn" onclick="App.close()">닫기</button></div></div>`)};
-function modal(h){$('#layer').innerHTML=`<div class="modal" onclick="if(event.target===this)App.close()"><div class="card">${h}</div></div>`}
-App.close=()=>{$('#layer').innerHTML=''};
-
-function render(){
- cur.rendered=true;
- if(S.done){return ending()}
- if(S.ch>=CH_SESS(unlocked)){
-  $('#app').innerHTML=`<div class="wrap">${hud()}<div class="card center"><img src="${IMG('basic')}" alt="" style="width:200px"><h2>다음 출동 대기 중</h2><p>${S.ch}장까지 완료! 선생님이 다음 출동을 열어 주면 바로 시작할 수 있어.</p><p class="muted small">이 화면을 켜 두면 열리는 순간 자동으로 넘어가요.</p></div></div>`;return}
- const ch=CH[S.ch],st=ch.steps[S.step];
- const isStory=st.type==='story';
- const face=cur.face||(isStory?st.face:'basic');
- const side=isStory&&st.who==='mayor'?`<div class="kongbox">${MAYOR}<div><span class="name">바람섬 이장님</span></div></div>`:`<div class="kongbox"><img id="kimg" src="${IMG(face||'basic')}" alt="기가콩"><div><span class="name">기가콩</span></div></div>`;
- const bar=PV?`<div class="pvbar"><b>교사용 미리보기</b><span class="small muted">정답이 표시되고 기록은 저장되지 않아요</span><span style="flex:1"></span><button onclick="App.pvGo(-1)">◀ 이전</button><button onclick="App.pvGo(1)">건너뛰기 ▶</button><select onchange="App.pvJump(this.value)" aria-label="장 이동">${CH.map((c,i)=>`<option value="${i}" ${i===S.ch?'selected':''}>${i+1}장 ${c.name} (${c.sess}차시)</option>`).join('')}</select><button onclick="App.home()">나가기</button></div>`:'';
- $('#app').innerHTML=`<div class="wrap">${bar}${hud()}<div class="stage">${side}<div><div class="chtag">${S.ch+1}장 · ${ch.name} <span class="muted small">(${S.step+1}/${ch.steps.length})</span></div><div id="task"></div></div></div></div>`;
- (T[st.type]||(()=>{}))(st,$('#task'));
- if(PV){const n=$('#nx');if(n)n.disabled=false}
-}
-function setFace(f){cur.face=f;const i=$('#kimg');if(i){i.src=IMG(f);i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop')}}
-async function next(){
- const ch=CH[S.ch];if(cur.tm)clearInterval(cur.tm);document.onkeydown=null;cur={};
- if(S.step+1<ch.steps.length){S.step++;await save();render();window.scrollTo({top:0,behavior:'smooth'});return}
- // 장 끝
- S.ch++;S.step=0;await save();
- const sess=ch.sess,last=CH.findLastIndex?CH.findLastIndex(c=>c.sess===sess):CH.map(c=>c.sess).lastIndexOf(sess);
- const endSess=last===S.ch-1&&S.ch<CH.length;
- $('#app').innerHTML=`<div class="wrap">${hud()}<div class="card center"><img src="${IMG('thumb')}" alt="" style="width:190px"><div class="stamp">${S.ch}장 완료</div><h2>${esc(ch.name)} 임무 성공!</h2>
- <div class="stats"><div class="stat"><b>${Math.max(S.hours,0)}</b><span>남은 시간</span></div><div class="stat"><b>${S.budget}</b><span>남은 예산(만 원)</span></div><div class="stat"><b>${rate(S)}%</b><span>한 번에 맞힌 비율</span></div><div class="stat"><b>${S.clues.length}/4</b><span>모은 단서</span></div></div>
- ${endSess?`<p>${sess}차시 출동 끝! 다음 시간에 이어서 해요. 구조대 이름만 기억하면 어느 노트북에서든 이어 할 수 있어요.</p>`:''}
- <div class="actions" style="justify-content:center"><button class="btn sea" onclick="App.go()">${S.ch<CH.length?'다음 장으로':'결과 보기'}</button></div></div></div>`;
-}
-App.go=()=>{cur={};render();window.scrollTo({top:0})};
 
 /* ========== 임무 종류별 화면 ========== */
 const T={};
@@ -633,7 +620,7 @@ const EVENTS={
   {t:'소문대로 사각형으로 바꾼다',h:3,p:-2,res:'사각형 틀은 옆에서 밀면 쉽게 찌그러져. 다시 고치느라 시간을 썼어.'}]}
 };
 T.event=(st,el)=>{
- const k=`${S.ch}-${S.step}`;
+ const k=`${S.qid}-${S.step}`;
  if(!S.evCur||S.evCur.k!==k){const left=Object.keys(EVENTS).filter(id=>!S.evUsed.includes(id));const id=left[Math.floor(Math.random()*left.length)]||'drone';S.evCur={k,id};S.evUsed.push(id);save()}
  const E=EVENTS[S.evCur.id];
  if(!cur.faced){cur.faced=1;setFace(E.face)}
@@ -795,51 +782,581 @@ T.storm=(st,el)=>{
  setFace(r.rescued>=90?'thumb':'worry');
  $('#nx').onclick=next;
 };
-T.ending=async(st,el)=>{const r=calc(S);S.rescued=r.rescued;S.ending=r.ending;S.done=true;await save();ending()};
-function ending(){
- const r=calc(S),face=r.rescued>=110?'go':r.rescued>=90?'thumb':r.rescued>=65?'smile':'worry';
- const msg={'전설의 구조대':'바람섬 주민 모두가 무사해! 너희는 진짜 전설이야.','믿음직한 구조대':'거의 모든 주민을 지켰어. 섬사람들이 너희 이름을 오래 기억할 거야.','아슬아슬 구조대':'아슬아슬했지만 많은 주민을 지켰어. 아쉬운 점을 고치면 다음엔 더 잘할 수 있어.','다시 도전 구조대':'쉽지 않은 출동이었어. 평가에서 찾은 개선점으로 다시 도전해 보자!'}[r.ending];
- $('#app').innerHTML=`<div class="wrap">${hud()}<div class="card ending">
- <img src="${IMG(face)}" alt="기가콩" style="width:200px">
- <div class="jua muted" style="font-size:20px">${SET.grade}-${S.cls} ${esc(S.team)} · ${esc(S.members.join(', '))}</div>
- <div class="big">${r.rescued}<span style="font-size:.4em">/120명</span></div><div class="jua" style="font-size:22px">구조한 주민</div>
- <div class="stamp">${r.ending}</div><p style="max-width:34em;margin:8px auto">${esc(msg)}</p>
- <div class="stats"><div class="stat"><b>${S.hours}</b><span>남은 시간</span></div><div class="stat"><b>${S.budget}</b><span>남은 예산(만 원)</span></div><div class="stat"><b>${rate(S)}%</b><span>한 번에 맞힌 비율</span></div><div class="stat"><b>${r.pts}</b><span>구조 점수</span></div></div>
- <div class="bar" style="max-width:520px;margin:0 auto"><i style="width:${r.rescued/120*100}%"></i></div>
- <p class="muted small" style="margin-top:18px">이 화면을 캡처해서 클래스룸에 올려 주세요. 기가콩 출동대 다음 출동에서 또 만나!</p>
- <div class="actions" style="justify-content:center"><button class="btn ghost" onclick="App.notebook()">우리 결정 다시 보기</button><button class="btn" onclick="App.home()">처음 화면으로</button></div></div></div>`;
+/* ========== v2: 섬 복구 지도 ========== */
+const C=CH.map(c=>c.steps);
+const NPC={grandma:['grandma','이장 할머니'],hedgehog:['hedgehog_shop','고슴도치 사장님'],owl:['owl_teacher','부엉이 박사'],turtle:['turtle_counselor','거북이 점검관'],dog:['dog_neighbor','이웃 강아지 바둑이'],fox:['fox_seller','여우 장사꾼'],toto:['toto','토토'],nyang:['nyangnyang','냥냥'],gomgom:['gomgom','곰곰'],mom:['mom','엄마 원숭이'],dad:['dad','아빠 원숭이']};
+const NIMG=k=>GK+NPC[k][0]+'.png';
+const N=(npc,lines)=>({type:'story',who:'npc',npc,lines});
+const ST=(st,o)=>Object.assign({},st,o);
+const LOC={port:{x:89,y:56,n:'선착장 · 출동대 본부',who:'kong'},dog:{x:77,y:80,n:'바둑이네 집',who:'dog'},shop:{x:47,y:50,n:'고슴도치 자재 상점',who:'hedgehog'},owl:{x:36,y:19,n:'부엉이 학당',who:'owl'},site:{x:12,y:44,n:'대피소 공사 터',who:'grandma'},valley:{x:52,y:24,n:'끊어진 계곡 다리',who:'dog'},turtle:{x:55,y:84,n:'공사 안전 사무소',who:'turtle'},fox:{x:32,y:56,n:'수상한 노점',who:'fox'}};
+const RECIPE={
+ foundation:{strip:{cement:1,gravel:1},pile:{rebar:1,cement:2}},
+ structure:{rc:{cement:2,sand:1,gravel:1,rebar:2},wood:{wood:3},brick:{brick:3,cement:1}},
+ brace:{yes:{wood:1},no:{}},
+ roof:{low:{hardware:1,wood:1},tall:{wood:2},flat:{wood:1}},
+ bridge:{truss:{steel:2},arch:{cement:2,gravel:1,sand:1,rebar:1},girder:{rebar:2,cement:2},susp:{cable:2,steel:2},cable:{cable:2,steel:1}}
+};
+const ITEMS={cement:['시멘트 포대',40],sand:['모래',20],gravel:['자갈',20],rebar:['철근 다발',80],wood:['목재 묶음',50],brick:['벽돌 팔레트',60],steel:['강재(철골) 세트',150],cable:['강철 케이블',120],hardware:['고정 철물',30],paint:['녹 방지 페인트',30]};
+const ITEM_SVG=k=>({cement:MAT['시멘트'],sand:'<svg viewBox="0 0 150 64"><path d="M30 54q45-50 90 0z" fill="#EFD9A8" stroke="#4A3A32" stroke-width="3"/></svg>',gravel:MAT['콘크리트'],rebar:MAT['철근'],wood:MAT['목재'],brick:MAT['벽돌'],steel:MAT['강재(철골)'],cable:'<svg viewBox="0 0 150 64"><g fill="none" stroke="#5E949D" stroke-width="5"><ellipse cx="75" cy="32" rx="34" ry="20"/><ellipse cx="75" cy="32" rx="22" ry="12"/></g></svg>',hardware:'<svg viewBox="0 0 150 64"><path d="M50 20h50v10H80v24H70V30H50z" fill="#9AA5AD" stroke="#4A3A32" stroke-width="3"/></svg>',paint:'<svg viewBox="0 0 150 64"><rect x="52" y="14" width="46" height="42" rx="6" fill="#E2836F" stroke="#4A3A32" stroke-width="3"/><rect x="52" y="26" width="46" height="12" fill="#FFFDF8"/></svg>'})[k]||'';
+const SHOP={type:'shop',q:'고슴도치 상점에서 자재를 사 보자. 어떤 대피소와 다리를 지을지 생각하고, 필요한 만큼만 사야 예산이 남아!'};
+const QUESTS=[
+ {id:'arrive',sess:1,loc:'port',t:'긴급 출동!',req:[],steps:[C[0][0],N('grandma',C[0][1].lines),C[0][2]]},
+ {id:'survey',sess:1,loc:'dog',t:'섬 구석구석 조사',req:['arrive'],steps:[N('dog',['멍멍! 구조대구나! 바람섬은 내가 제일 잘 알아.','지도에 노란 표시를 하나씩 눌러서 조사해 봐. 단서는 단서 수첩에 모여!']),C[0][3],C[0][4],C[0][8]]},
+ {id:'plan',sess:1,loc:'port',t:'출동대 작전 회의',req:['survey'],steps:[{type:'story',who:'kong',face:'think',lines:['조사한 걸 정리해 보자.','문제를 정확히 알아야 해결책도 찾을 수 있어.']},C[0][5],C[0][6],C[0][7]]},
+ {id:'shop',sess:1,loc:'shop',t:'자재 상점 첫 방문',req:['arrive'],steps:[N('hedgehog',['어서 와요~ 바람섬에서 하나뿐인 자재 상점이에요.','재료마다 성질이 달라요. 먼저 카드를 보고, 성질을 알고 사야 손해를 안 봐요!']),C[1][1],C[1][3],C[1][4],SHOP,N('hedgehog',['물건은 공사할 때 꺼내 쓰면 돼요.','모자라면 언제든 다시 와요. 대신 배달하는 데 시간이 조금 걸려요!'])]},
+ {id:'mix',sess:1,loc:'owl',t:'부엉이 학당: 콘크리트 실험',req:['shop'],steps:[N('owl',['부엉, 어서 오게. 콘크리트는 아무렇게나 섞으면 안 된다네.','시멘트, 모래, 자갈, 물의 비율이 강도를 결정하지.']),C[1][5],C[1][6],C[1][7]]},
+ {id:'site',sess:2,loc:'site',t:'대피소 터 정하기',req:['plan','mix'],steps:[C[2][0],N('grandma',['대피소는 어디에 지을 거예요? 우리 주민들 목숨이 달렸어요.']),C[2][1],C[2][2],C[2][3]]},
+ {id:'triangle',sess:2,loc:'owl',t:'부엉이 학당: 삼각형의 비밀',req:['mix'],steps:[N('owl',['태풍은 건물을 옆에서 민다네.','옆에서 미는 힘을 버티는 비밀, 직접 실험해 보게!']),C[2][4],C[2][5]]},
+ {id:'shelter',sess:2,loc:'site',t:'대피소 짓기',req:['site','triangle'],steps:[{type:'story',who:'kong',face:'fix',lines:['드디어 대피소를 지을 차례야!','설계 → 시공 → 평가 순서로 가 보자. 먼저 설계도에 부품을 끌어다 놓아!']},{type:'buildShelter'},{type:'workers'},{type:'event'},{type:'windtest'},C[2][10],ST(C[2][11],{face:'joy'})]},
+ {id:'fox',sess:2,loc:'fox',t:'수상한 여우 장사꾼',req:['shop','site'],steps:[N('fox',['쉿~ 구조대 친구들! 좋은 물건 있어~','철근 3다발을 반값에 줄게. 상점보다 훨~씬 싸지? 오늘만이야!']),{type:'decide',key:'fox',q:'여우의 반값 철근, 어떻게 할까?',opts:[{t:'싸니까 산다',d:'철근 3다발 · 120만 원',v:'buy',b:120,fb:'싸게 샀다! …그런데 철근 표면에 녹이 슬어 있고 품질 표시가 없어. 불안한데?'},{t:'품질 증명서를 보여 달라고 한다',d:'제품 인증(KS) 표시 확인',v:'proof',fb:'여우가 "어, 어… 그건 집에 두고 왔어!" 하고 도망갔어. 건설 자재는 품질 인증을 꼭 확인해야 해!'},{t:'그냥 거절한다',d:'상점 물건만 쓴다',v:'no',fb:'안전하게 거절했어. 다만 왜 위험한지 따져 보는 습관도 중요해!'}]},N('turtle',['거북이 점검관이에요. 방금 그 철근 봤어요?','건설 자재는 품질 인증 표시와 시험 성적서를 꼭 확인해야 해요. 불량 자재는 태풍 때 큰 사고로 이어져요.'])]},
+ {id:'bridgePlan',sess:3,loc:'valley',t:'계곡 다리 설계',req:['shelter'],steps:[N('grandma',C[3][0].lines),C[3][1],C[3][2],C[3][3],ST(C[3][4],{opts:C[3][4].opts.map(o=>Object.assign({},o,{b:0,d:o.d+' · 자재: '+invText(RECIPE.bridge[o.v])}))}),C[3][7]]},
+ {id:'bridgeBuild',sess:3,loc:'valley',t:'다리 조립',req:['bridgePlan'],steps:[{type:'story',who:'kong',face:'fix',lines:['설계 끝! 이제 부재를 하나씩 조립하자.','받침부터 차례대로! 아래에서 위로, 양쪽에서 가운데로!']},{type:'buildBridge'},C[3][5],{type:'event'},C[3][8],ST(C[3][9],{face:'joy'})]},
+ {id:'safety',sess:3,loc:'turtle',t:'거북이 점검관의 안전 점검',req:['shelter'],steps:[N('turtle',['안전 점검 시간이에요.','건설은 순서와 안전이 생명이에요. 꼼꼼히 봐 주세요.']),C[4][1],C[4][2],C[4][3],C[4][4],C[4][5],C[4][6]]},
+ {id:'storm',sess:3,loc:'port',t:'두 번째 태풍',req:['bridgeBuild','safety','fox'],steps:[C[4][7],C[5][0],C[5][1],N('owl',['태풍을 잘 버텼구먼. 이제 바람섬을 다시 짓는 계획을 세워 보게.','요즘 건설 현장에는 새로운 기술이 많다네.']),C[5][3],C[5][4],C[5][5],C[5][6],C[5][7]]}
+];
+const QBY=Object.fromEntries(QUESTS.map(q=>[q.id,q]));
+const LABEL={},WQ={};
+QUESTS.forEach(q=>q.steps.forEach(s=>{if(s.type==='decide'){LABEL[s.key]={q:s.q,o:Object.fromEntries(s.opts.map(o=>[o.v,o.t]))}}if(s.type==='write')WQ[s.key]=s.q}));
+Object.assign(LABEL,{foundation:{o:{strip:'줄기초',pile:'말뚝 기초'}},structure:{o:{rc:'철근콘크리트',wood:'목구조',brick:'벽돌 조적'}},brace:{o:{yes:'가새 보강',no:'보강 없음'}},roof:{o:{low:'낮은 지붕+고정 철물',tall:'처마 넓은 높은 지붕',flat:'평지붕'}}});
+const BEST={priority:'정답 없음 · 모둠의 판단 근거를 보세요 (대피소 먼저가 가장 무난)',site:'언덕 위 (단단한 지반, 침수 걱정 없음)',bridge:'트러스교 최고, 아치교도 좋은 답 (양쪽 암반)',fox:'품질 증명서를 요구한다 (자재 품질 확인)'};
+const WEX={problem:'72시간 안에 태풍을 견딜 대피소를 짓고 끊어진 계곡 다리를 이어 주민 120명을 안전하게 지켜야 한다.',material:'바닷가는 습기와 바람이 강하므로 압축에 강한 콘크리트와 인장에 강한 철근을 함께 쓴 철근콘크리트를 쓰겠다.',shelter:'단단한 언덕 위에 철근콘크리트 구조로 짓고 가새로 보강했다. 지붕은 경사를 낮추고 고정 철물로 묶어 태풍 바람을 덜 받게 했다.',bridgeWhy:'계곡 폭이 40m이고 바닥 물살이 세서 교각을 세우기 어렵다. 삼각형 부재로 가볍고 튼튼하며 빨리 조립할 수 있는 트러스교를 골랐다. (양쪽 암반을 활용한 아치교도 좋은 답)',safety:'1. 현장에서는 항상 안전모와 안전화를 착용한다.\n2. 높은 곳에서는 안전대를 건다.\n3. 강풍 경보 때는 높은 곳 작업을 멈추고 자재를 고정한다.',futureWhy:'센서로 다리의 흔들림을 실시간 감시해 위험을 미리 알고, 태양광과 빗물 재활용으로 섬에 부족한 전기와 물을 보충한다.',review:'잘한 점: 단서를 근거로 위치와 다리를 골랐다.\n아쉬운 점: 오답으로 시간을 낭비했다.\n바꿀 점: 예산을 미리 계획해 지붕 보강에 더 쓰겠다.'};
+const SH={priority:'우선순위',site:'대피소 위치',foundation:'기초',structure:'대피소 구조',brace:'가새 보강',roof:'지붕',bridge:'다리 형식',fox:'여우 장사꾼',future:'미래 기술',problem:'문제 정의',material:'재료 선택 근거',shelter:'대피소 소개',bridgeWhy:'다리 선택 이유',safety:'안전 수칙',futureWhy:'미래 기술 활용',review:'평가'};
+const BADGES={clue:['단서 탐정','단서 4개를 모두 찾았어요'],money:['예산 지킴이','예산을 100만 원 넘게 남겼어요'],safe:['안전 박사','사고 없이 위험 요소를 한 번에 찾았어요'],design:['설계왕','태풍에 끄떡없는 대피소를 설계했어요'],bridge:['다리 장인','다리 부재를 한 번도 틀리지 않고 조립했어요'],speed:['스피드 스타','스피드 라운드에서 24개 넘게 맞혔어요'],fox:['눈치 백단','여우의 불량 자재를 꿰뚫어 봤어요'],time:['시간 관리자','10시간 넘게 남기고 끝냈어요']};
+
+/* ---------- 결과 계산 ---------- */
+function shelterPts(S){
+ const c=S.choices;let sh=({hill:15,beach:9})[c.site]||9;
+ if(c.site==='beach')sh+=c.foundation==='pile'?3:-4;
+ sh+=({rc:18,wood:10,brick:8})[c.structure]||8;
+ sh+=c.brace==='yes'?6:(c.structure==='rc'?3:0);
+ sh+=({low:8,tall:3,flat:1})[c.roof]||1;
+ sh+=S.mixGood?3:1;
+ if(c.fox==='buy'&&c.structure==='rc')sh-=4;
+ return Math.max(0,Math.min(50,sh));
+}
+function calc(S){
+ const c=S.choices,r={};
+ r.sh=shelterPts(S);
+ let br=({truss:40,arch:38,girder:20,susp:30,cable:30})[c.bridge]||20;
+ br-=Math.min(10,(S.bridgeErr||0)*2);
+ if(['truss','susp','cable'].includes(c.bridge)&&(S.inv?.paint||0)>0)br+=2;
+ if(c.fox==='buy')br-=4;
+ r.br=Math.max(0,Math.min(40,br));
+ r.sf=(S.hazardFirst?7:4)+((S.accidents||0)?0:3);
+ let pts=r.sh+r.br+r.sf+Math.max(-10,Math.min(10,S.evPts||0));
+ if(S.hours<0)pts-=Math.min(15,Math.ceil(-S.hours/2)*2);
+ if(S.budget<0)pts-=Math.min(12,Math.ceil(-S.budget/50)*2);
+ r.pts=Math.max(0,Math.min(100,pts));
+ r.rescued=Math.max(30,Math.min(120,Math.round(120*r.pts/100)));
+ r.ending=r.rescued>=110?'전설의 구조대':r.rescued>=90?'믿음직한 구조대':r.rescued>=65?'아슬아슬 구조대':'다시 도전 구조대';
+ return r;
+}
+/* ---------- 중간 예상 (구조 예상 게이지) ---------- */
+function predict(S){
+ const c=S.choices,d=S.qdone,r={};
+ r.sh=d.includes('shelter')?shelterPts(S):Math.max(20,Math.min(34,30+(c.site==='hill'?2:c.site==='beach'?-3:0)+(S.mixGood?1:0)));
+ r.br=d.includes('bridgeBuild')?calc(S).br:c.bridge?Math.max(0,(({truss:40,arch:38,girder:20,susp:30,cable:30})[c.bridge]||20)-4-(c.fox==='buy'?4:0)):26;
+ r.sf=d.includes('safety')?(S.hazardFirst?7:4)+((S.accidents||0)?0:3):((S.accidents||0)?4:7);
+ r.ev=Math.max(-10,Math.min(10,S.evPts||0));
+ const left=QUESTS.filter(q=>!d.includes(q.id)).length;
+ r.need=(d.includes('shelter')?0:22)+(c.bridge?0:22)+left;
+ r.proj=S.hours-r.need;
+ let pts=r.sh+r.br+r.sf+r.ev;
+ r.tp=r.proj<0?Math.min(15,Math.ceil(-r.proj/2)*2):0;
+ r.bp=S.budget<0?Math.min(12,Math.ceil(-S.budget/50)*2):0;
+ pts-=r.tp+r.bp;
+ r.pts=Math.max(0,Math.min(100,pts));
+ r.n=S.done&&S.rescued!=null?S.rescued:Math.max(30,Math.min(120,Math.round(120*r.pts/100)));
+ return r;
+}
+let lastPred=null,RANK=[],unsubRank=null;
+function rankList(){
+ if(!S||PV)return [];
+ const me=Object.assign({},S,{pred:predict(S).n});
+ const ts=RANK.filter(t=>t.v===2&&t.id!==S.id).concat([me]);
+ return ts.map(t=>({id:t.id,team:t.team,q:(t.qdone||[]).length,n:t.done&&t.rescued!=null?t.rescued:(t.pred??60),done:!!t.done})).sort((a,b)=>(b.n-a.n)||(b.q-a.q));
+}
+function rankHTML(){
+ const R=rankList();if(R.length<2)return '<p class="small muted">다른 구조대가 들어오면 순위가 보여요.</p>';
+ return `<ol class="rank">${R.map((t,i)=>`<li class="${t.id===S.id?'me':''}"><b>${i+1}</b><span>${esc(t.team)}${t.done?' <small>완료</small>':''}</span><span class="small muted">${t.q}/${QUESTS.length}</span><span class="rn">${t.n}명</span></li>`).join('')}</ol>`;
+}
+const predInfoFn=()=>{SND.play('click');const r=predict(S);
+ const row=(n,v,m,tip)=>`<div class="pi"><span>${n}</span><div class="bar"><i style="width:${Math.max(0,v/m*100)}%"></i></div><b>${v}/${m}</b></div>${tip?`<p class="small muted pt">${tip}</p>`:''}`;
+ const d=S.qdone;
+ modal(`<h3>🛟 구조 예상 ${r.n}명 / 120명</h3><p class="small muted">지금까지 내린 결정으로 계산한 예상이에요. 아직 안 한 일은 '보통'으로 쳤어요.</p>
+ ${row('대피소 튼튼함',r.sh,50,d.includes('shelter')?'':'아직 안 지었어요. 위치·구조·보강·지붕을 잘 고르면 올라가요.')}
+ ${row('다리 튼튼함',r.br,40,d.includes('bridgeBuild')?'':(S.choices.bridge?'다리를 고르긴 했어요. 조립을 실수 없이 하면 올라가요.':'아직 다리를 안 골랐어요.'))}
+ ${row('현장 안전',r.sf,10,(S.accidents||0)?'공사 사고가 있었어요.':'')}
+ <div class="pi"><span>돌발 사건</span><b style="grid-column:2/4">${r.ev>=0?'+':''}${r.ev}점</b></div>
+ <div class="fb ${r.proj<0?'bad':r.proj<8?'info':'good'}" style="margin-top:10px"><b>시간 예상</b> 남은 일에 약 ${r.need}시간이 더 필요해요 → ${r.proj<0?`${-r.proj}시간 모자라요! (−${r.tp}점) 오답을 줄여야 해요`:`${r.proj}시간 여유`}${r.bp?`<br><b>예산 부족</b> −${r.bp}점`:''}</div>
+ <div class="actions"><button class="btn" onclick="App.close()">닫기</button></div>`)};
+
+function badges(S){const r=calc(S),b=[];if(S.clues.length>=4)b.push('clue');if(S.budget>=100)b.push('money');if(S.hazardFirst&&!(S.accidents||0))b.push('safe');if(r.sh>=42)b.push('design');if(S.choices.bridge&&!(S.bridgeErr||0))b.push('bridge');if((S.speed||[]).reduce((a,x)=>a+x,0)>=24)b.push('speed');if(S.choices.fox==='proof')b.push('fox');if(S.hours>=10)b.push('time');return b}
+
+/* ---------- 효과음 ---------- */
+const SND={ctx:null,off:false,cls:false,
+ init(){try{this.off=localStorage.getItem('gk_mute')==='1'}catch(e){}},
+ a(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return this.ctx},
+ tone(f,d,type='sine',v=.12,t0=0,slide=0){const c=this.a();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)},
+ noise(d,v=.08){const c=this.a();if(!c)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();f.type='bandpass';f.frequency.value=500;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(c.destination);s.start()},
+ play(n){if(this.off||this.cls)return;try{({
+  click:()=>this.tone(660,.06,'triangle',.06),
+  good:()=>{this.tone(784,.12,'triangle');this.tone(1175,.18,'triangle',.12,.1)},
+  bad:()=>this.tone(330,.22,'square',.06,0,180),
+  clue:()=>{this.tone(988,.08,'sine',.1);this.tone(1319,.12,'sine',.1,.08);this.tone(1760,.16,'sine',.08,.16)},
+  drop:()=>this.tone(520,.08,'triangle',.08,0,760),
+  coin:()=>{this.tone(988,.07,'square',.05);this.tone(1319,.12,'square',.05,.07)},
+  done:()=>[523,659,784,1047].forEach((f,i)=>this.tone(f,.18,'triangle',.11,i*.11)),
+  siren:()=>{for(let i=0;i<3;i++){this.tone(880,.18,'sawtooth',.04,i*.36,1175);this.tone(1175,.18,'sawtooth',.04,i*.36+.18,880)}},
+  wind:()=>this.noise(1.4,.12),
+  build:()=>{[0,.12,.24].forEach(t=>this.tone(180,.07,'square',.06,t))},
+  fanfare:()=>[523,659,784,659,784,1047].forEach((f,i)=>this.tone(f,.22,'triangle',.11,i*.14))
+ })[n]?.()}catch(e){}},
+ toggle(){this.off=!this.off;try{localStorage.setItem('gk_mute',this.off?'1':'0')}catch(e){}}
+};
+SND.init();
+function confetti(n=28){const box=document.createElement('div');box.className='confetti';const cs=['#F3C64B','#6FB0B5','#E2836F','#7DB26B','#B9AEE0'];for(let i=0;i<n;i++){const p=document.createElement('i');p.style.left=(10+Math.random()*80)+'%';p.style.background=cs[i%cs.length];p.style.animationDelay=(Math.random()*.25)+'s';p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.setProperty('--r',(Math.random()*720-360)+'deg');box.appendChild(p)}document.body.appendChild(box);setTimeout(()=>box.remove(),1800)}
+function shake(){const a=$('#app');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+
+/* ---------- 상태 ---------- */
+let S=null,cur={},unlocked=3,clsMute=false,unsubUnlock=null,saving=false,PV=false;
+const pvh=t=>PV?`<div class="pvhint">${esc(t)}</div>`:'';
+const App={};window.App=App;App.predInfo=predInfoFn;
+function newState(cls,team,members){return{v:2,id:`${cls}__${team.replace(/\//g,'_')}`,cls,team,members,qid:null,step:0,qdone:[],hours:72,budget:1000,inv:{},choices:{},answers:{},clues:[],qn:0,qf:0,wrong:0,mixGood:false,hazardFirst:false,evPts:0,evUsed:[],evLog:[],evCur:null,speed:[],bridgeErr:0,accidents:0,workers:null,shelterHours:null,badges:[],done:false,rescued:null,ending:null,createdAt:Date.now()}}
+async function save(){if(!S||PV)return;try{S.pred=predict(S).n;await DB.saveTeam(S)}catch(e){toast('저장이 잠시 안 됐어요. 인터넷을 확인해 주세요');console.warn(e)}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
+function pen(h=0,b=0,msg){if(h)S.hours-=h;if(b)S.budget-=b;const p=[];if(h)p.push(h>0?`시간 -${h}`:`시간 +${-h}`);if(b)p.push(b>0?`예산 -${b}만`:`예산 +${-b}만`);if(p.length)toast((msg?msg+' ':'')+p.join(' · '))}
+function mark(first){S.qn++;if(first)S.qf++;SND.play('good');if(first)confetti(16)}
+function rate(t){return t.qn?Math.round(t.qf/t.qn*100):0}
+const qAvail=q=>!S.qdone.includes(q.id)&&q.req.every(r=>S.qdone.includes(r));
+const qOpen=q=>q.sess<=unlocked;
+function needOf(rec){return Object.entries(rec||{})}
+function hasAll(rec){return needOf(rec).every(([k,n])=>(S.inv[k]||0)>=n)}
+function useAll(rec){needOf(rec).forEach(([k,n])=>S.inv[k]=Math.max(0,(S.inv[k]||0)-n))}
+function lack(rec){return needOf(rec).filter(([k,n])=>(S.inv[k]||0)<n).map(([k,n])=>[k,n-(S.inv[k]||0)])}
+function invText(rec){const e=needOf(rec);return e.length?e.map(([k,n])=>`${ITEMS[k][0]} ${n}`).join(', '):'재료 필요 없음'}
+
+/* ---------- 첫 화면 · 입장 ---------- */
+function title(){
+ $('#app').innerHTML=`<div class="title">
+ <svg class="waves" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 120q100-40 200 0t200 0 200 0 200 0 200 0 200 0V300H0z" fill="#A9D6D8"/><path d="M0 190q100-40 200 0t200 0 200 0 200 0 200 0 200 0V300H0z" fill="#8FC7CB"/></svg>
+ <div class="title-in"><div>
+  <span class="badge">기가콩 출동대 · 건설기술</span>
+  <h1>바람섬<br>구조 대작전</h1>
+  <p>태풍이 휩쓸고 간 바람섬. 주민 120명, 남은 시간 72시간.<br>섬 곳곳의 주민을 도와 대피소를 짓고, 끊어진 다리를 이어 섬을 되살려라!</p>
+  <div class="row" style="margin-top:18px">${DB.failed?'<div class="fb bad"><b>서버에 연결하지 못했어요.</b> 인터넷을 확인하고 새로고침해 주세요. 계속 안 되면 선생님께 알려 주세요.</div>':DB.online?'<button class="btn" onclick="App.join()">출동하기</button>':'<button class="btn" onclick="App.preview()">교사용 미리보기 시작</button><span class="small muted">정답이 모두 표시돼요 · 기록은 저장되지 않아요</span>'}</div>
+ </div><img class="title-kong" src="${IMG('hello')}" alt="인사하는 기가콩"></div>
+ <a class="tlink" href="teacher.html">👩‍🏫 선생님용 현황판 →</a></div>`;
+}
+let J={cls:null};
+App.join=()=>{SND.play('click');
+ const cs=Array.from({length:SET.classCount},(_,i)=>i+1);
+ $('#app').innerHTML=`<div class="wrap" style="max-width:760px"><div class="card">
+ <div class="row" style="justify-content:space-between"><h2>구조대 등록</h2><img src="${IMG('smile')}" alt="" style="width:90px"></div>
+ <label class="lb">우리 반</label>
+ <div class="classes">${cs.map(c=>`<button class="${J.cls===c?'on':''}" onclick="App.pickCls(${c})">${SET.grade}-${c}반</button>`).join('')}</div>
+ <label class="lb" for="tname">구조대 이름 (팀명)</label>
+ <input id="tname" maxlength="12" placeholder="예: 번개콩 구조대" autocomplete="off">
+ <label class="lb">대원 이름</label>
+ <div class="members">${[1,2,3,4,5].map(i=>`<input id="m${i}" maxlength="10" placeholder="대원 ${i}${i===1?' (대장)':''}" autocomplete="off">`).join('')}</div>
+ <div id="jerr" class="err"></div>
+ <div class="actions"><button class="btn ghost" onclick="App.home()">처음으로</button><button class="btn sea" onclick="App.enter()">출동 준비</button></div>
+ </div></div>`;
+};
+App.preview=()=>{lastPred=null;tunsub&&tunsub();App.close();PV=true;unlocked=3;S=newState(0,'미리보기',['선생님']);cur={};render()};
+App.pvGo=d=>{if(!S.qid)return;const q=QBY[S.qid];cur={};if(d>0){if(S.step+1<q.steps.length)S.step++;else{finishQuest(true);return}}else if(S.step>0)S.step--;render();window.scrollTo({top:0})};
+App.pvJump=id=>{cur={};const i=QUESTS.findIndex(q=>q.id===id);S.qdone=QUESTS.slice(0,i).map(q=>q.id);if(!S.choices.bridge&&i>QUESTS.findIndex(q=>q.id==='bridgePlan'))S.choices.bridge='truss';S.qid=id;S.step=0;S.done=false;render()};
+App.home=()=>{if(unsubUnlock){unsubUnlock();unsubUnlock=null}if(unsubRank){unsubRank();unsubRank=null}RANK=[];lastPred=null;if(cur.tm)clearInterval(cur.tm);document.onkeydown=null;PV=false;S=null;if(TPAGE)tStart();else title()};
+App.pickCls=c=>{SND.play('click');J.cls=c;document.querySelectorAll('.classes button').forEach((b,i)=>b.classList.toggle('on',i+1===c))};
+App.enter=async()=>{
+ const team=$('#tname').value.trim(),mem=[1,2,3,4,5].map(i=>$('#m'+i).value.trim()).filter(Boolean),er=$('#jerr');
+ if(!J.cls){er.textContent='우리 반을 먼저 골라 주세요.';return}
+ if(!team){er.textContent='구조대 이름을 적어 주세요.';return}
+ if(!mem.length){er.textContent='대원 이름을 한 명 이상 적어 주세요.';return}
+ er.textContent='확인하는 중…';
+ const id=`${J.cls}__${team.replace(/\//g,'_')}`;
+ let ex=null;try{ex=await DB.getTeam(id)}catch(e){er.textContent='서버에 연결하지 못했어요. 인터넷을 확인해 주세요.';return}
+ if(ex&&ex.v!==2)ex=null;
+ if(ex){modal(`<h3>이미 있는 구조대예요</h3><p>${SET.grade}-${J.cls}반 <b>${esc(team)}</b><br>대원: ${esc(ex.members.join(', '))}<br>진행: ${ex.done?'임무 완료':`퀘스트 ${ex.qdone.length}/${QUESTS.length}`}</p><p class="muted small">우리 팀이 맞으면 이어서 하고, 아니면 다른 이름을 써 주세요.</p><div class="actions"><button class="btn ghost" onclick="App.close()">다른 이름 쓰기</button><button class="btn sea" id="cont">우리 팀 맞아요</button></div>`);$('#cont').onclick=()=>{App.close();S=ex;start()};er.textContent='';return}
+ S=newState(J.cls,team,mem);await save();start();
+};
+function start(){if(unsubUnlock)unsubUnlock();if(unsubRank)unsubRank();lastPred=null;RANK=[];unsubRank=DB.listenTeams(S.cls,ts=>{RANK=ts;const e=$('#rank');if(e)e.innerHTML=rankHTML()});cur={};SND.play('siren');unsubUnlock=DB.listenUnlock(S.cls,(n,d)=>{const was=unlocked;unlocked=n;SND.cls=!!(d&&d.mute);if(!cur.busy&&(was!==n||!cur.rendered))render()})}
+
+/* ---------- 상단 상황판 ---------- */
+function predChip(){
+ const n=predict(S).n,dl=lastPred==null?0:n-lastPred;lastPred=n;
+ if(dl)setTimeout(()=>SND.play(dl>0?'coin':'bad'),250);
+ const col=n>=110?'var(--green)':n>=90?'var(--sea)':n>=65?'var(--yel)':'var(--coral)';
+ return `<button class="chip pred" onclick="App.predInfo()" aria-label="구조 예상 ${n}명, 자세히 보기">🛟 구조 예상 <b>${n}</b>명<span class="pbar"><i style="width:${n/120*100}%;background:${col}"></i></span>${dl?`<span class="dl ${dl>0?'up':'dn'}">${dl>0?'▲':'▼'}${Math.abs(dl)}</span>`:''}</button>`;
+}
+function hud(){
+ const h=S.hours,b=S.budget;
+ return `<div class="hud">
+ <span class="chip">${ICON.people}${PV?'교사 미리보기':`${SET.grade}-${S.cls} ${esc(S.team)}`}</span>
+ <span class="chip ${h<0?'warn':''}">${ICON.clock}${h<0?`${-h}시간 초과`:`${h}시간 남음`}</span>
+ <span class="chip ${b<0?'warn':''}">${ICON.coin}${b<0?`${-b}만 원 부족`:`${b}만 원`}</span>
+ ${predChip()}
+ <span class="sp"></span>
+ ${!PV&&RANK.length>1?`<span class="chip">🏆 반 ${rankList().findIndex(t=>t.id===S.id)+1}등 / ${rankList().length}</span>`:''}
+ <span class="chip">${S.qdone.length}/${QUESTS.length} 퀘스트</span>
+ <button class="chip" onclick="App.notebook()">${ICON.book}수첩</button>
+ <button class="chip" onclick="App.mute()" aria-label="소리 켜기 끄기">${SND.off||SND.cls?'🔇 소리 꺼짐':'🔊 소리'}</button></div>`;
+}
+App.mute=()=>{SND.toggle();SND.play('click');const b=[...document.querySelectorAll('.hud .chip')].pop();if(b)b.textContent=SND.off||SND.cls?'🔇 소리 꺼짐':'🔊 소리'};
+App.notebook=()=>{SND.play('click');const sp=C[0][3].spots;const inv=Object.entries(S.inv||{}).filter(([,n])=>n>0);modal(`<div class="notebook"><h3>단서 수첩</h3>${S.clues.length?S.clues.map(k=>`<div class="clue"><b>${sp[k][0]}</b><br>${sp[k][1]}</div>`).join(''):'<p class="muted">아직 모은 단서가 없어요. 바둑이를 찾아가 봐!</p>'}<h3 style="margin-top:18px">자재 창고</h3>${inv.length?`<div class="invrow">${inv.map(([k,n])=>`<span class="pill on">${ITEMS[k][0]} ×${n}</span>`).join(' ')}</div>`:'<p class="muted">아직 산 자재가 없어요.</p>'}${Object.keys(S.choices).length?`<h3 style="margin-top:18px">우리가 내린 결정</h3>`+Object.entries(S.choices).filter(([k])=>LABEL[k]).map(([k,v])=>`<div class="clue"><b>${esc(SH[k]||k)}</b> ${esc(LABEL[k].o[v]||v)}</div>`).join(''):''}<div class="actions"><button class="btn" onclick="App.close()">닫기</button></div></div>`)};
+function modal(h){$('#layer').innerHTML=`<div class="modal" onclick="if(event.target===this)App.close()"><div class="card">${h}</div></div>`}
+App.close=()=>{$('#layer').innerHTML=''};
+
+/* ---------- 섬 지도 ---------- */
+function islandSVG(){
+ const done=id=>S.qdone.includes(id),c=S.choices;
+ const shelterBuilt=done('shelter'),bridgeBuilt=done('bridgeBuild'),final=done('storm');
+ const sx=c.site==='beach'?215:235,sy=c.site==='beach'?420:262;
+ const houseCol=({rc:'#C7C4BE',wood:'#D8A774',brick:'#D9826B'})[c.structure]||'#E7DCC8';
+ const roof=({low:`M${sx-34} ${sy-30}L${sx} ${sy-46}L${sx+34} ${sy-30}Z`,tall:`M${sx-44} ${sy-26}L${sx} ${sy-70}L${sx+44} ${sy-26}Z`,flat:`M${sx-32} ${sy-34}h64v-8h-64Z`})[c.roof]||`M${sx-34} ${sy-30}L${sx} ${sy-46}L${sx+34} ${sy-30}Z`;
+ const bt=c.bridge||'truss';
+ const bridge=bridgeBuilt?`<g transform="translate(548,166) scale(.29)">${Object.values(PD[bt]).join('')}</g>`:`<path d="M556 214h34M684 214h34" stroke="#7C6B5E" stroke-width="9" stroke-linecap="round"/><path d="M592 214l10 22M682 214l-10 24" stroke="#7C6B5E" stroke-width="6" stroke-linecap="round"/>`;
+ const win=final?'#F9E27A':'#5E7480';
+ return `<svg viewBox="0 0 1000 560" class="island" role="img" aria-label="바람섬 지도">
+ <rect width="1000" height="560" fill="${final?'#BFE6EA':'#B7D7DC'}"/>
+ <g stroke="#9FCFD3" stroke-width="3" fill="none" stroke-linecap="round"><path d="M40 50q20-8 40 0t40 0M820 40q20-8 40 0t40 0M60 520q20-8 40 0t40 0M860 530q20-8 40 0"/></g>
+ <path d="M90 300Q70 140 230 100Q380 60 520 90Q640 60 780 110Q930 170 920 320Q910 470 740 480Q560 510 380 490Q150 485 90 300z" fill="#F1E3BF" stroke="#4A3A32" stroke-width="4"/>
+ <path d="M140 300Q140 170 260 150Q390 125 520 150Q640 130 770 170Q860 240 840 350Q770 430 600 440Q430 455 280 440Q150 420 140 300z" fill="${final?'#B9D89A':'#AFCB92'}"/>
+ <path d="M150 300q60-110 150-80q40 50-30 90q-70 30-120-10z" fill="#9CC47C" stroke="#4A3A32" stroke-width="3"/>
+ <g fill="#7DB26B" stroke="#4A3A32" stroke-width="2.5">${[[230,120],[260,105],[290,122],[320,108],[200,140]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16"/>`).join('')}</g>
+ <path d="M600 92Q620 200 598 280Q585 380 612 480L676 480Q650 380 664 290Q680 190 664 88z" fill="#6FB0B5" stroke="#4A3A32" stroke-width="3"/>
+ ${bridge}
+ <g>${[[300,420],[350,440],[400,425],[455,445]].map(([x,y])=>`<path d="M${x} ${y}v-22l18-14 18 14v22z" fill="#E7DCC8" stroke="#4A3A32" stroke-width="2.5"/><rect x="${x+12}" y="${y-14}" width="12" height="10" fill="${win}"/>`).join('')}</g>
+ ${shelterBuilt?`<g transform="translate(${sx} ${sy}) scale(1.6) translate(${-sx} ${-sy})"><rect x="${sx-30}" y="${sy-30}" width="60" height="34" fill="${houseCol}" stroke="#4A3A32" stroke-width="3"/>${c.brace==='yes'?`<path d="M${sx-30} ${sy+4}L${sx+30} ${sy-30}" stroke="#7C6B5E" stroke-width="3"/>`:''}<path d="${roof}" fill="#5E949D" stroke="#4A3A32" stroke-width="3"/><rect x="${sx-7}" y="${sy-14}" width="14" height="18" fill="${win}" stroke="#4A3A32" stroke-width="2"/></g>`:`<g fill="#A99686" stroke="#4A3A32" stroke-width="2"><path d="M195 262l20-12 12 14-8 10z"/><path d="M222 270l18-6 6 10-16 6z"/><rect x="200" y="272" width="30" height="8" transform="rotate(-12 215 276)"/></g>`}
+ <path d="M840 360h70v14h-70z" fill="#A99686" stroke="#4A3A32" stroke-width="3"/>
+ ${final?'<path d="M870 330q-20-30 10-40q30 10 20 40z" fill="#FFFDF8" stroke="#4A3A32" stroke-width="2"/><path d="M820 340h90l-10 18h-70z" fill="#E2836F" stroke="#4A3A32" stroke-width="3"/>':''}
+ ${final?'<g fill="none" stroke-width="8" opacity=".55"><path d="M120 200A380 380 0 0 1 880 200" stroke="#E2836F"/><path d="M135 210A365 365 0 0 1 865 210" stroke="#F3C64B"/><path d="M150 220A350 350 0 0 1 850 220" stroke="#7DB26B"/></g>':''}
+ ${QBY.storm&&qAvail(QBY.storm)&&!final?'<g opacity=".8"><ellipse cx="220" cy="40" rx="120" ry="34" fill="#7C909A"/><ellipse cx="420" cy="30" rx="150" ry="36" fill="#7C909A"/></g>':''}
+ </svg>`;
+}
+function mapView(){
+ cur.rendered=true;
+ const avail=QUESTS.filter(q=>qAvail(q));
+ const openAv=avail.filter(qOpen);
+ const locked=avail.length&&!openAv.length;
+ const markers=Object.entries(LOC).map(([k,L])=>{
+  const qs=QUESTS.filter(q=>q.loc===k);
+  const now=qs.find(q=>qAvail(q)&&qOpen(q));
+  const soon=qs.find(q=>qAvail(q)&&!qOpen(q));
+  const all=qs.every(q=>S.qdone.includes(q.id));
+  if(k==='fox'&&!now&&!S.qdone.includes('fox'))return '';
+  const shop=k==='shop'&&S.qdone.includes('shop');
+  const img=L.who==='kong'?IMG(now?'go':'basic'):NIMG(L.who);
+  const st=now?'m-now':shop?'m-shop':all?'m-done':soon?'m-lock':'m-idle';
+  return `<button class="mk ${st}" style="left:${L.x}%;top:${L.y}%" ${now||shop?`onclick="App.openLoc('${k}')"`:'disabled'} aria-label="${L.n}${now?' 퀘스트: '+now.t:''}"><img src="${img}" alt=""><span class="mk-n">${L.n}</span>${now?'<b class="bang">!</b>':all?'<b class="mok">✓</b>':soon?'<b class="lk">🔒</b>':''}</button>`}).join('');
+ $('#app').innerHTML=`<div class="wrap">${pvbar()}${hud()}
+ <div class="mapgrid"><div class="mapbox">${islandSVG()}${markers}</div>
+ <aside class="card qlog"><div class="row" style="gap:10px"><img src="${IMG(locked?'think':'idea')}" alt="" style="width:64px"><div><div class="chtag">오늘의 임무</div><b class="jua" style="font-size:19px">${locked?'다음 출동 대기 중':openAv.length?'주민을 찾아가 봐!':'모든 임무 완료!'}</b></div></div>
+ ${locked?'<p class="small">이번 차시 임무를 모두 끝냈어요! 선생님이 다음 출동을 열어 주면 새 퀘스트가 나타나요.</p>':''}
+ ${PV?'':`<div class="rankbox"><div class="chtag">🏆 ${SET.grade}-${S.cls}반 실시간 순위 <span class="small muted">(구조 예상 인원)</span></div><div id="rank">${rankHTML()}</div></div>`}
+ <details class="qdet" open><summary class="chtag">퀘스트 목록</summary><ol class="qlist">${QUESTS.map(q=>{const d=S.qdone.includes(q.id),a=qAvail(q)&&qOpen(q);return `<li class="${d?'d':a?'a':''}"><span>${d?'✓':a?'!':'·'}</span>${esc(q.t)}<small>${esc(LOC[q.loc].n)} · ${q.sess}차시</small></li>`}).join('')}</ol></details>
+ ${S.qdone.includes('shop')?'<button class="btn ghost" style="width:100%" onclick="App.openLoc(\'shop\')">🛒 자재 상점 가기</button>':''}
+ </aside></div></div>`;
+}
+App.openLoc=k=>{SND.play('click');const q=QUESTS.find(q=>q.loc===k&&qAvail(q)&&qOpen(q));if(q){S.qid=q.id;S.step=0;cur={};save();questCard(q);return}if(k==='shop'){cur={free:true};S.qid='__shop';render()}};
+function questCard(q){
+ const L=LOC[q.loc],img=L.who==='kong'?IMG('go'):NIMG(L.who);
+ $('#app').innerHTML=`<div class="wrap">${hud()}<div class="card qcard"><img src="${img}" alt=""><div class="chtag">${q.sess}차시 퀘스트 · ${esc(L.n)}</div><h2>${esc(q.t)}</h2><p class="muted">단계 ${q.steps.length}개</p><button class="btn sea" id="qgo">시작하기 ▶</button></div></div>`;
+ SND.play('clue');$('#qgo').onclick=()=>{SND.play('click');render()};$('#qgo').focus();
+}
+function pvbar(){return PV?`<div class="pvbar"><b>교사용 미리보기</b><span class="small muted">정답이 표시되고 기록은 저장되지 않아요</span><span style="flex:1"></span><button onclick="App.pvGo(-1)">◀ 이전</button><button onclick="App.pvGo(1)">건너뛰기 ▶</button><select onchange="App.pvJump(this.value)" aria-label="퀘스트 이동"><option value="">퀘스트로 이동…</option>${QUESTS.map(q=>`<option value="${q.id}" ${q.id===S.qid?'selected':''}>${q.sess}차시 · ${q.t}</option>`).join('')}</select><button onclick="App.toMap()">지도</button><button onclick="App.home()">나가기</button></div>`:''}
+App.toMap=()=>{if(cur.tm)clearInterval(cur.tm);document.onkeydown=null;S.qid=null;S.step=0;cur={};render()};
+
+/* ---------- 화면 그리기 ---------- */
+function render(){
+ cur.rendered=true;
+ if(S.done)return ending();
+ if(!S.qid)return mapView();
+ if(S.qid==='__shop'){$('#app').innerHTML=`<div class="wrap">${pvbar()}${hud()}<div class="stage"><div class="kongbox"><img src="${NIMG('hedgehog')}" alt=""><div><span class="name">고슴도치 사장님</span></div></div><div><div class="chtag">자재 상점</div><div id="task"></div></div></div></div>`;T.shop({free:true},$('#task'));return}
+ const q=QBY[S.qid],st=q.steps[S.step];
+ const isStory=st.type==='story',npc=isStory&&st.who==='npc'?st.npc:isStory&&st.who==='mayor'?'grandma':null;
+ const face=cur.face||(isStory?st.face:'basic');
+ const side=npc?`<div class="kongbox"><img src="${NIMG(npc)}" alt="${NPC[npc][1]}"><div><span class="name">${NPC[npc][1]}</span></div></div>`:`<div class="kongbox"><img id="kimg" src="${IMG(face||'basic')}" alt="기가콩"><div><span class="name">기가콩</span></div></div>`;
+ $('#app').innerHTML=`<div class="wrap">${pvbar()}${hud()}<div class="stage">${side}<div><div class="chtag">${esc(q.t)} <span class="muted small">(${S.step+1}/${q.steps.length})</span></div><div class="qprog"><i style="width:${(S.step)/q.steps.length*100}%"></i></div><div id="task"></div></div></div></div>`;
+ (T[st.type]||(()=>{}))(st,$('#task'));
+ if(PV){const n=$('#nx');if(n)n.disabled=false}
+}
+function setFace(f){cur.face=f;const i=$('#kimg');if(i){i.src=IMG(f);i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop')}}
+async function next(){
+ if(cur.tm)clearInterval(cur.tm);document.onkeydown=null;
+ const q=QBY[S.qid];cur={};
+ if(S.step+1<q.steps.length){S.step++;await save();render();window.scrollTo({top:0});return}
+ finishQuest();
+}
+async function finishQuest(){
+ const q=QBY[S.qid];if(!S.qdone.includes(q.id))S.qdone.push(q.id);S.qid=null;S.step=0;cur={};await save();
+ if(S.done){render();return}
+ SND.play('done');confetti(40);
+ const newOnes=QUESTS.filter(x=>qAvail(x)&&qOpen(x)&&x.req.includes(q.id));
+ $('#app').innerHTML=`<div class="wrap">${hud()}<div class="card center"><img src="${IMG('thumb')}" alt="" style="width:170px"><div class="stamp">퀘스트 완료</div><h2>${esc(q.t)}</h2>
+ <div class="stats"><div class="stat"><b>${S.hours}</b><span>남은 시간</span></div><div class="stat"><b>${S.budget}</b><span>남은 예산(만 원)</span></div><div class="stat"><b>${rate(S)}%</b><span>한 번에 맞힌 비율</span></div><div class="stat"><b>${S.qdone.length}/${QUESTS.length}</b><span>완료한 퀘스트</span></div></div>
+ ${newOnes.length?`<p>새 퀘스트가 열렸어요: <b>${newOnes.map(x=>esc(x.t)).join(', ')}</b></p>`:''}
+ <div class="actions" style="justify-content:center"><button class="btn sea" id="tomap">섬 지도로 ▶</button></div></div></div>`;
+ $('#tomap').onclick=()=>{SND.play('click');render();window.scrollTo({top:0})};
 }
 
-/* ========== 선생님 화면 ========== */
-let TT={tab:'live',cls:1,teams:[],un:null,uu:null,unlock:1,sel:null,rank:null};
-App.teacher=()=>{if(DB.isTeacher()){teacher();return}
- modal(`<h3>선생님 화면</h3><p class="muted small">${DB.online?'선생님 비밀번호를 넣어 주세요. 한글로 쳐도, 영문 자판 그대로 쳐도 돼요.':'연습 모드라 비밀번호 확인 없이 들어가요. 아무 글자나 넣어 주세요.'}</p><input id="pw" type="password" placeholder="비밀번호" autocomplete="off"><label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="pkeep" style="width:18px;height:18px"> 이 컴퓨터에서 계속 로그인 (선생님 컴퓨터에서만)</label><div id="pe" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">닫기</button><button class="btn sea" id="pok">들어가기</button></div>${DB.online?'<p class="small muted" style="margin-top:12px">처음 한 번만: 아직 교사 계정이 없으면 <button class="btn ghost" id="pnew" style="min-height:36px;padding:4px 14px;font-size:15px">교사 계정 만들기</button></p>':''}`);
- const go=async()=>{$('#pe').textContent='확인하는 중…';try{await DB.teacherSignIn($('#pw').value,$('#pkeep').checked);App.close();teacher()}catch(e){$('#pe').textContent=String(e)}};
- $('#pok').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};$('#pw').focus();
- if($('#pnew'))$('#pnew').onclick=()=>{modal(`<h3>교사 계정 만들기 (처음 한 번)</h3><p class="small muted">이 게임의 Firebase에 선생님 계정을 만들어요. 비밀번호는 Firebase 로그인 서버에만 저장되고 코드나 데이터베이스에는 남지 않아요.</p><input id="n1" type="password" placeholder="비밀번호" autocomplete="new-password"><input id="n2" type="password" placeholder="한 번 더" autocomplete="new-password" style="margin-top:8px"><div id="ne" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">닫기</button><button class="btn sea" id="nok">만들기</button></div>`);
-  $('#nok').onclick=async()=>{if($('#n1').value!==$('#n2').value){$('#ne').textContent='두 비밀번호가 서로 달라요.';return}$('#ne').textContent='만드는 중…';try{await DB.createTeacher($('#n1').value);App.close();toast('교사 계정을 만들었어요!');teacher()}catch(e){$('#ne').textContent=String(e)}}};
+/* ---------- 이야기 (타자기·NPC) ---------- */
+T.story=(st,el)=>{
+ cur.li=cur.li||1;
+ const who=st.who==='npc'?NPC[st.npc][1]:st.who==='mayor'?'이장 할머니':'기가콩';
+ const lines=st.lines.slice(0,cur.li),last=lines[lines.length-1];
+ el.innerHTML=`<div class="bubble"><span class="who">${who}</span>${lines.slice(0,-1).map(l=>`<p>${esc(l)}</p>`).join('')}<p id="tw"></p></div><div class="actions"><button class="btn" id="nx">${cur.li<st.lines.length?'다음 말':'계속'} ▶</button></div>`;
+ const tw=$('#tw');let i=0;cur.typing=true;
+ const tick=()=>{if(!cur.typing||!tw)return;i++;tw.textContent=last.slice(0,i);if(i<last.length)cur.tt=setTimeout(tick,22);else cur.typing=false};tick();
+ $('#nx').onclick=()=>{SND.play('click');if(cur.typing){cur.typing=false;clearTimeout(cur.tt);tw.textContent=last;return}if(cur.li<st.lines.length){cur.li++;T.story(st,el)}else next()};
+ $('#nx').focus();
 };
+
+/* ---------- 드래그 도우미 (끌기 + 눌러서 고르기 둘 다) ---------- */
+function dragKit(root,onDrop){
+ let sel=null;
+ root.querySelectorAll('[data-drag]').forEach(el=>{
+  el.addEventListener('pointerdown',e=>{
+   if(el.disabled)return;e.preventDefault();
+   const r=el.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;let moved=false,g=null;
+   const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)>6){moved=true;g=el.cloneNode(true);g.classList.add('dghost');g.style.width=r.width+'px';document.body.appendChild(g);el.classList.add('dragging')}
+    if(g){g.style.left=(ev.clientX-ox)+'px';g.style.top=(ev.clientY-oy)+'px';root.querySelectorAll('[data-drop]').forEach(z=>z.classList.remove('hover'));const z=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-drop]');if(z)z.classList.add('hover')}};
+   const up=ev=>{window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);el.classList.remove('dragging');root.querySelectorAll('[data-drop]').forEach(z=>z.classList.remove('hover'));
+    if(g){g.remove();const h=document.elementFromPoint(ev.clientX,ev.clientY),z=h?.closest('[data-drop]')||h?.closest('[data-dropany]');if(z)onDrop(el.dataset.drag,z.dataset.drop||z.dataset.dropany);else SND.play('click')}
+    else{root.querySelectorAll('[data-drag]').forEach(x=>x.classList.remove('picked'));if(sel===el.dataset.drag){sel=null}else{sel=el.dataset.drag;el.classList.add('picked');SND.play('click')}}};
+   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+  });
+ });
+ root.querySelectorAll('[data-drop]').forEach(z=>z.addEventListener('click',()=>{if(sel){const s=sel;sel=null;onDrop(s,z.dataset.drop)}}));
+}
+
+/* ---------- 자재 상점 ---------- */
+T.shop=(st,el)=>{
+ cur.cart=cur.cart||{};
+ const tot=Object.entries(cur.cart).reduce((a,[k,n])=>a+ITEMS[k][1]*n,0);
+ el.innerHTML=`<div class="card"><p class="q">${esc(st.q||'필요한 자재를 사 가세요~ 배달에 1시간이 걸려요.')}</p>
+ <details class="memo"><summary>📋 고슴도치 사장님의 필요 자재 메모</summary><div class="memo-in">
+ <b>대피소 기초</b> 줄기초: ${invText(RECIPE.foundation.strip)} / 말뚝 기초: ${invText(RECIPE.foundation.pile)}<br>
+ <b>대피소 뼈대</b> 철근콘크리트: ${invText(RECIPE.structure.rc)} / 나무: ${invText(RECIPE.structure.wood)} / 벽돌: ${invText(RECIPE.structure.brick)}<br>
+ <b>보강·지붕</b> 가새: ${invText(RECIPE.brace.yes)} / 낮은 지붕: ${invText(RECIPE.roof.low)} / 높은 지붕: ${invText(RECIPE.roof.tall)} / 평지붕: ${invText(RECIPE.roof.flat)}<br>
+ <b>다리</b> 트러스교: ${invText(RECIPE.bridge.truss)} / 아치교: ${invText(RECIPE.bridge.arch)} / 거더교: ${invText(RECIPE.bridge.girder)} / 현수교: ${invText(RECIPE.bridge.susp)} / 사장교: ${invText(RECIPE.bridge.cable)}<br>
+ <span class="small muted">녹 방지 페인트는 바닷바람에 녹스는 강철 다리를 지켜 줘요.</span></div></details>
+ <div class="shop">${Object.entries(ITEMS).map(([k,[n,p]])=>`<div class="item"><div class="isvg">${ITEM_SVG(k)}</div><b>${n}</b><span class="muted small">${p}만 원 · 보유 ${S.inv[k]||0}</span><div class="qty"><button data-m="${k}" aria-label="${n} 빼기">−</button><span>${cur.cart[k]||0}</span><button data-p="${k}" aria-label="${n} 더하기">+</button></div></div>`).join('')}</div>
+ ${pvh('추천 장바구니(철근콘크리트 대피소 + 트러스교): 시멘트 3, 모래 1, 자갈 2, 철근 2, 목재 2, 고정 철물 1, 강재 2, 녹 방지 페인트 1 = 800만 원')}
+ <div class="cartbar"><span>장바구니 <b>${tot}만 원</b> · 남은 예산 ${S.budget-tot}만 원</span><span class="sp"></span>${st.free?'<button class="btn ghost" id="back">지도로</button>':''}<button class="btn sea" id="buy" ${tot?'':'disabled'}>주문하기</button>${st.free?'':`<button class="btn ghost" id="skip">${S.qdone.includes('shop')||Object.keys(S.inv).length?'다 샀어요 ▶':'나중에 살게요 ▶'}</button>`}</div></div>`;
+ el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{SND.play('click');const k=b.dataset.p;cur.cart[k]=(cur.cart[k]||0)+1;T.shop(st,el)});
+ el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{SND.play('click');const k=b.dataset.m;cur.cart[k]=Math.max(0,(cur.cart[k]||0)-1);T.shop(st,el)});
+ $('#buy').onclick=()=>{if(S.budget-tot<-200){toast('예산을 너무 많이 넘겨요!');SND.play('bad');return}Object.entries(cur.cart).forEach(([k,n])=>S.inv[k]=(S.inv[k]||0)+n);pen(1,tot,'배달 완료!');SND.play('coin');cur.cart={};T.shop(st,el);save()};
+ if($('#skip'))$('#skip').onclick=()=>{SND.play('click');next()};
+ if($('#back'))$('#back').onclick=()=>App.toMap();
+};
+function needModal(rec,label,onOk){
+ const l=lack(rec),cost=l.reduce((a,[k,n])=>a+Math.round(ITEMS[k][1]*1.5)*n,0);
+ modal(`<h3>자재가 모자라요!</h3><p><b>${esc(label)}</b>에 필요한 자재: ${invText(rec)}</p><p>부족한 것: <b>${l.map(([k,n])=>ITEMS[k][0]+' '+n).join(', ')}</b></p><p class="small muted">긴급 주문은 값이 1.5배이고 배달에 2시간이 걸려요. 처음에 계획을 잘 세우면 아낄 수 있어요!</p><div class="actions"><button class="btn ghost" onclick="App.close()">다른 부품 고르기</button><button class="btn coral" id="urg">긴급 주문 (${cost}만 원)</button></div>`);
+ $('#urg').onclick=()=>{l.forEach(([k,n])=>S.inv[k]=(S.inv[k]||0)+n);pen(2,cost,'긴급 배달!');SND.play('coin');App.close();onOk()};
+}
+
+/* ---------- 대피소 설계 (드래그) ---------- */
+const SLOTS=[['foundation','기초'],['structure','뼈대'],['brace','보강'],['roof','지붕']];
+const PARTS=[['foundation','strip','줄기초','땅 위에 넓게 까는 콘크리트 기초'],['foundation','pile','말뚝 기초','단단한 층까지 기둥을 박는 기초'],['structure','rc','철근콘크리트 뼈대','가장 튼튼 · 굳는 시간 필요'],['structure','wood','나무 뼈대','빠르고 쌈 · 바람·습기에 약함'],['structure','brick','벽돌 벽','쌓기 쉬움 · 옆 힘에 약함'],['brace','yes','대각선 가새','삼각형으로 옆 힘에 강하게'],['brace','no','보강 없이 넘어가기','시간·자재 아낌'],['roof','low','낮은 지붕 + 고정 철물','바람을 덜 받음'],['roof','tall','처마 넓은 높은 지붕','바람을 많이 받음'],['roof','flat','평평한 지붕','빗물이 고임']];
+function houseSVG(p,active){
+ const col=({rc:'#C7C4BE',wood:'#D8A774',brick:'#D9826B'})[p.structure];
+ const slot=(k,y,h,label)=>`<g data-drop="${k}" class="slot ${active===k?'act':''} ${p[k]?'fill':''}"><rect x="70" y="${y}" width="260" height="${h}" rx="10"/>${p[k]?'':`<text x="200" y="${y+h/2+6}" text-anchor="middle">${label}${active===k?' ← 여기에 놓기':''}</text>`}</g>`;
+ return `<svg viewBox="0 0 400 330" class="house" ${active?`data-dropany="${active}"`:''}>
+ <rect x="0" y="280" width="400" height="50" fill="${S.choices.site==='beach'?'#F1E3BF':'#9CC47C'}"/>
+ ${p.foundation?`<rect x="70" y="262" width="260" height="20" fill="#B9B5AE" stroke="#4A3A32" stroke-width="3"/>${p.foundation==='pile'?[90,150,210,270,310].map(x=>`<rect x="${x}" y="282" width="10" height="44" fill="#9AA5AD" stroke="#4A3A32" stroke-width="2"/>`).join(''):''}`:''}
+ ${p.structure?`<rect x="85" y="140" width="230" height="122" fill="${col}" stroke="#4A3A32" stroke-width="3"/>${p.structure==='brick'?[0,1,2,3,4,5].map(r=>`<path d="M85 ${160+r*20}h230" stroke="#B6644F" stroke-width="2"/>`).join(''):''}${p.structure==='rc'?'<path d="M95 150v104M305 150v104M95 150h210" stroke="#55636B" stroke-width="3" stroke-dasharray="7 4"/>':''}${p.structure==='wood'?'<path d="M85 140v122M160 140v122M240 140v122M315 140v122" stroke="#8B5E34" stroke-width="5"/>':''}<rect x="180" y="200" width="40" height="62" fill="#FFFDF8" stroke="#4A3A32" stroke-width="3"/>`:''}
+ ${p.brace==='yes'?'<path d="M90 258L170 146M310 258L230 146" stroke="#7C6B5E" stroke-width="7" stroke-linecap="round"/>':''}
+ ${p.roof?`<path d="${({low:'M70 142L200 104L330 142Z',tall:'M45 146L200 40L355 146Z',flat:'M78 142h244v-14H78Z'})[p.roof]}" fill="#5E949D" stroke="#4A3A32" stroke-width="3"/>${p.roof==='low'?'<g fill="#F3C64B" stroke="#4A3A32" stroke-width="2"><circle cx="92" cy="140" r="6"/><circle cx="308" cy="140" r="6"/></g>':''}`:''}
+ ${slot('roof',40,60,'지붕')}${slot('brace',150,40,'보강')}${slot('structure',200,56,'뼈대')}${slot('foundation',262,26,'기초')}
+ </svg>`;
+}
+T.buildShelter=(st,el)=>{
+ cur.p=cur.p||{};cur.warned=cur.warned||false;
+ const active=SLOTS.find(([k])=>!cur.p[k])?.[0];
+ el.innerHTML=`<div class="card"><p class="q">${active?'설계도의 빈칸에 알맞은 부품을 끌어다 놓아! 아래부터 차례대로 짓는 거야.':'설계 완성! 이제 일꾼을 배치해 짓기 시작하자.'}</p>
+ <div class="buildgrid"><div class="bp">${houseSVG(cur.p,active)}</div>
+ <div class="tray">${PARTS.map(([k,v,n,d])=>`<button class="part ${cur.p[k]===v?'used':''}" data-drag="${k}:${v}" ${cur.p[k]?'disabled':''}><b>${n}</b><small>${d}</small><small class="need">${invText(RECIPE[k][v])}</small></button>`).join('')}</div></div>
+ ${pvh('추천: 언덕이면 줄기초, 바닷가면 말뚝 기초 → 철근콘크리트(또는 나무+가새) → 대각선 가새 → 낮은 지붕+고정 철물')}
+ <div id="fb">${cur.msg||''}</div>
+ <div class="actions">${active?'':'<button class="btn ghost" id="redo">다시 설계</button><button class="btn sea" id="nx">일꾼 배치하러 ▶</button>'}</div></div>`;
+ dragKit(el,(drag,drop)=>{
+  const [k,v]=drag.split(':');const act=SLOTS.find(([s])=>!cur.p[s])?.[0];
+  if(drop!==act){SND.play('bad');shake();cur.msg=`<div class="fb bad"><b>${drop===k?'아직 그 차례가 아니야!':'그 자리가 아니야!'}</b> 건물은 기초 → 뼈대 → 보강 → 지붕 순서로, 아래에서 위로 지어.</div>`;if(!cur.warned&&drop===k){cur.warned=true;pen(1,0,'순서 실수!')}T.buildShelter(st,el);return}
+  if(k!==act){SND.play('bad');cur.msg=`<div class="fb bad"><b>그건 ${SLOTS.find(s=>s[0]===k)[1]} 부품이야.</b> 지금은 ${SLOTS.find(s=>s[0]===act)[1]} 자리를 채울 차례!</div>`;T.buildShelter(st,el);return}
+  const rec=RECIPE[k][v];
+  const put=()=>{useAll(rec);cur.p[k]=v;S.choices[k]=v;SND.play('build');cur.msg=k==='foundation'&&S.choices.site==='beach'&&v==='strip'?'<div class="fb info"><b>음…</b> 바닷가 무른 땅에 줄기초만 깔면 건물이 기울 수 있어. 그래도 이대로 갈까?</div>':'';T.buildShelter(st,el);save()};
+  if(!PV&&!hasAll(rec))needModal(rec,PARTS.find(p=>p[0]===k&&p[1]===v)[2],put);else put();
+ });
+ if($('#redo'))$('#redo').onclick=()=>{SND.play('click');Object.entries(cur.p).forEach(([k,v])=>needOf(RECIPE[k][v]).forEach(([i,n])=>S.inv[i]=(S.inv[i]||0)+n));cur.p={};cur.msg='';T.buildShelter(st,el)};
+ if($('#nx'))$('#nx').onclick=()=>{SND.play('click');next()};
+};
+
+/* ---------- 일꾼 배치 (드래그) ---------- */
+const CREW=[['toto','토토'],['gomgom','곰곰'],['nyang','냥냥'],['mom','엄마 원숭이'],['dad','아빠 원숭이'],['dog','바둑이']];
+const JOBS=[['build','시공팀','직접 짓는 사람들'],['carry','자재 운반','자재를 나르는 사람들'],['guard','안전 관리','신호수·안전 점검']];
+T.workers=(st,el)=>{
+ cur.w=cur.w||Object.fromEntries(CREW.map(([k])=>[k,'pool']));
+ const B=({rc:24,brick:19,wood:14})[S.choices.structure]||22;
+ const cnt=j=>Object.values(cur.w).filter(x=>x===j).length;
+ const token=k=>`<button class="tok" data-drag="${k}"><img src="${NIMG(k)}" alt=""><span>${NPC[k][1]}</span></button>`;
+ const zone=(j,n,d)=>`<div class="job" data-drop="${j}"><b>${n}</b><small>${d}</small><div class="toks">${CREW.filter(([k])=>cur.w[k]===j).map(([k])=>token(k)).join('')}</div></div>`;
+ const ready=cnt('pool')===0;
+ el.innerHTML=`<div class="card"><p class="q">시공 단계! 일꾼 6명을 역할에 나눠 배치해 봐. 배치에 따라 공사 시간과 안전이 달라져.</p>
+ <div class="pool" data-drop="pool">${CREW.filter(([k])=>cur.w[k]==='pool').map(([k])=>token(k)).join('')||'<span class="muted small">모두 배치했어!</span>'}</div>
+ <div class="jobs">${JOBS.map(([j,n,d])=>zone(j,n,d)).join('')}</div>
+ <p class="small muted">기본 공사 기간: ${({rc:'철근콘크리트',brick:'벽돌',wood:'나무'})[S.choices.structure]||''} 구조 약 ${B}시간 (시공팀 3명 기준)</p>
+ ${pvh('추천: 시공팀 3 · 자재 운반 2 · 안전 관리 1 (안전 관리 0명이면 사고 위험!)')}
+ <div id="fb">${cur.res||''}</div>
+ <div class="actions">${cur.res?'<button class="btn sea" id="nx">바람 시험하러 ▶</button>':`<label class="small" style="margin-right:auto"><input type="checkbox" id="edu" ${cur.edu?'checked':''} style="width:auto"> 작업 전 안전 교육하기 (+1시간)</label><button class="btn" id="go" ${ready?'':'disabled'}>공사 시작!</button>`}</div></div>`;
+ if(!cur.res)dragKit(el,(k,j)=>{cur.w[k]=j;SND.play('drop');T.workers(st,el)});
+ if($('#edu'))$('#edu').onchange=e=>{cur.edu=e.target.checked};
+ if($('#go'))$('#go').onclick=()=>{
+  const nb=cnt('build'),nc=cnt('carry'),ng=cnt('guard');
+  if(!nb){toast('시공팀이 한 명은 있어야 지을 수 있어요!');SND.play('bad');return}
+  let h=Math.round(B*3/nb*(nb>4?1.1:1));h+=nc===0?6:nc===1?2:0;if(cur.edu)h+=1;
+  const risk=ng===0?(cur.edu?.3:.6):0;const acc=Math.random()<risk;
+  if(acc){S.accidents=(S.accidents||0)+1;h+=5}
+  S.workers={build:nb,carry:nc,guard:ng,edu:!!cur.edu};S.shelterHours=h;
+  pen(h,0,'공사 진행');
+  cur.res=`<div class="fb ${acc?'bad':'good'}"><b>${acc?'사고 발생!':'공사 완료!'}</b> ${h}시간이 걸렸어. ${nc===0?'자재 운반이 없어서 자재를 기다리느라 오래 걸렸어. ':''}${acc?'안전 관리자가 없어서 작업자가 다쳤어. 치료하느라 5시간이 더 걸렸어. ':ng?'안전 관리자 덕분에 사고 없이 끝냈어. ':''}${nb>4?'시공팀이 너무 많아서 서로 부딪히기도 했어. ':''}</div>`;
+  setFace(acc?'worry':'thumb');SND.play(acc?'bad':'done');
+  const bar=document.createElement('div');bar.className='workbar';bar.innerHTML='<i></i>';el.querySelector('.actions').before(bar);
+  setTimeout(()=>{T.workers(st,el);save()},900);
+ };
+ if($('#nx'))$('#nx').onclick=()=>{SND.play('click');next()};
+};
+
+/* ---------- 바람 시험 ---------- */
+T.windtest=(st,el)=>{
+ cur.lv=cur.lv||0;cur.tried=cur.tried||[];
+ const sh=shelterPts(S),c=S.choices;
+ const fail=lv=>{const f=[];if(lv>=2&&c.site==='beach'&&c.foundation==='strip')f.push('바닷가 무른 땅에 줄기초라 건물이 기울었어');if(lv>=3&&c.roof==='tall')f.push('처마 넓은 지붕 밑으로 바람이 들어가 지붕이 들썩였어');if(lv>=2&&c.roof==='flat')f.push('고정 안 한 평지붕이 날아갈 뻔했어');if(lv>=3&&c.brace!=='yes'&&c.structure!=='rc')f.push('보강이 없어서 벽이 옆으로 기울었어');if(lv>=3&&c.structure==='brick')f.push('벽돌 벽에 금이 갔어');if(lv>=2&&c.site==='beach')f.push('파도가 대피소 앞까지 밀려왔어');return f};
+ const f=cur.lv?fail(cur.lv):[];
+ el.innerHTML=`<div class="card"><p class="q">평가 단계! 우리 대피소에 바람을 불어 보자. 태풍 세기를 골라 시험해 봐.</p>
+ <div class="windbox lv${cur.lv}"><div class="gust">${'<i></i>'.repeat(cur.lv*4)}</div><div class="hw">${houseSVG(Object.fromEntries(SLOTS.map(([k])=>[k,c[k]])),null)}</div></div>
+ <div class="row" style="margin-top:12px"><span class="jua">바람 세기</span>${[[1,'약한 바람'],[2,'강한 바람'],[3,'초강력 태풍']].map(([n,t])=>`<button class="btn ${cur.lv===n?'':'ghost'}" data-lv="${n}">${t}</button>`).join('')}</div>
+ ${cur.lv?`<div class="fb ${f.length?'bad':'good'}"><b>${f.length?'문제가 생겼어!':'끄떡없어!'}</b> ${f.length?f.join(' / '):'태풍을 견딜 수 있는 튼튼한 대피소야.'}</div>`:''}
+ <p class="small muted">대피소 튼튼함 점수: ${sh}/50</p>
+ <div class="actions"><button class="btn sea" id="nx" ${cur.tried.includes(3)?'':'disabled'}>시험 완료 ▶</button></div></div>`;
+ el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{cur.lv=+b.dataset.lv;if(!cur.tried.includes(cur.lv))cur.tried.push(cur.lv);SND.play('wind');setTimeout(()=>SND.play(fail(cur.lv).length?'bad':'good'),900);setFace(fail(cur.lv).length?'surprise':'thumb');T.windtest(st,el)});
+ $('#nx').onclick=()=>{SND.play('click');next()};
+};
+
+/* ---------- 다리 조립 (드래그) ---------- */
+const CO='#E2836F',TE='#5E949D',NE='#7C6B5E',CC='#B9B5AE';
+const ln=(x1,y1,x2,y2,c,w=8)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const blk=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${CC}" stroke="#4A3A32" stroke-width="3"/>`;
+const ABUT=blk(36,170,44,40)+blk(520,170,44,40);
+const TX=Array.from({length:9},(_,i)=>58+i*60.5);
+const archY=x=>205-115*Math.sqrt(Math.max(0,1-((x-300)/250)**2));
+const PD={
+ truss:{abut:ABUT,bottom:ln(58,170,542,170,TE),vert:TX.map(x=>ln(x,96,x,170,CO,6)).join(''),diag:TX.slice(0,-1).map((x,i)=>i<4?ln(x,96,TX[i+1],170,TE,6):ln(x,170,TX[i+1],96,TE,6)).join(''),top:ln(58,96,542,96,CO,9)},
+ arch:{abut:ABUT,rib:`<path d="M50 205A250 115 0 0 1 550 205" fill="none" stroke="${CO}" stroke-width="12"/>`,column:[110,160,210,390,440,490].map(x=>ln(x,82,x,archY(x),CO,6)).join(''),deck:ln(40,80,560,80,NE,9)},
+ girder:{abut:ABUT,pier:blk(282,108,36,118),girder:`<rect x="44" y="92" width="512" height="16" fill="${TE}" stroke="#4A3A32" stroke-width="3"/>`,deck:ln(40,84,560,84,NE,9)},
+ susp:{anchor:blk(14,150,40,50)+blk(546,150,40,50),tower:blk(144,22,16,182)+blk(440,22,16,182),main:`<path d="M34 152L152 26Q300 190 448 26L566 152" fill="none" stroke="${TE}" stroke-width="7"/>`,hanger:[180,210,240,270,300,330,360,390,420].map(x=>{const t=(x-152)/296,y=(1-t)*(1-t)*26+2*(1-t)*t*190+t*t*26;return ln(x,y,x,170,TE,3)}).join(''),deck:ln(30,172,570,172,NE,9)},
+ cable:{abut:ABUT,tower:blk(292,18,16,190),stay:[70,120,170,220,380,430,480,530].map((x,i)=>ln(300,36+(i%4)*14,x,170,TE,3)).join(''),deck:ln(40,172,560,172,NE,9)}
+};
+const BSLOT={
+ truss:[['abut','양쪽 끝 땅 위 받침',30,164,540,52],['bottom','아래쪽 가로줄 · 당겨짐',46,160,508,22],['vert','세로로 선 부재 · 눌림',46,90,508,86],['diag','비스듬한 부재 · 삼각형!',46,90,508,86],['top','위쪽 가로줄 · 눌림',46,84,508,22]],
+ arch:[['abut','양쪽 끝 땅 위 받침',30,164,540,52],['rib','둥근 곡선 · 눌림',44,82,512,128],['column','곡선 위 세로 기둥',100,78,400,80],['deck','차가 다니는 판',34,70,532,22]],
+ girder:[['abut','양쪽 끝 땅 위 받침',30,164,540,52],['pier','가운데 물속 기둥',274,100,52,130],['girder','판 밑의 긴 보',38,86,524,28],['deck','차가 다니는 판',34,74,532,22]],
+ susp:[['anchor','양 끝에서 줄을 붙잡는 덩어리',8,144,584,62],['tower','높은 탑 · 눌림',136,16,328,194],['main','탑 사이 늘어진 큰 줄 · 당겨짐',28,18,544,130],['hanger','큰 줄에서 아래로 내린 줄',170,90,260,86],['deck','차가 다니는 판',24,160,552,24]],
+ cable:[['abut','양쪽 끝 땅 위 받침',30,164,540,52],['tower','가운데 높은 탑 · 눌림',282,12,36,200],['stay','탑에서 비스듬히 내린 줄 · 당겨짐',60,28,480,148],['deck','차가 다니는 판',34,160,532,24]]
+};
+const BPART={abut:'교대(받침)',bottom:'아래 부재',top:'위 부재',vert:'수직 부재',diag:'대각선 부재',rib:'아치 리브',column:'기둥',deck:'상판',pier:'교각',girder:'거더(보)',anchor:'앵커리지',tower:'주탑',main:'주케이블',hanger:'행어',stay:'사장 케이블'};
+T.buildBridge=(st,el)=>{
+ const bt=S.choices.bridge||'truss',slots=BSLOT[bt];
+ cur.f=cur.f||[];if(cur.paid==null){cur.paid=false}
+ const rec=RECIPE.bridge[bt];
+ if(!cur.paid&&!PV){if(!hasAll(rec)){el.innerHTML=`<div class="card"><p class="q">${LT[bt].n}을 지으려면 자재가 필요해: ${invText(rec)}</p><div class="fb bad"><b>창고에 자재가 모자라!</b> 부족: ${lack(rec).map(([k,n])=>ITEMS[k][0]+' '+n).join(', ')}</div><div class="actions"><button class="btn coral" id="need">긴급 주문하기</button></div></div>`;$('#need').onclick=()=>needModal(rec,LT[bt].n,()=>{useAll(rec);cur.paid=true;T.buildBridge(st,el);save()});return}useAll(rec);cur.paid=true;save()}
+ const act=slots.find(s=>!cur.f.includes(s[0]))?.[0];
+ cur.tray=cur.tray||shuffle([...new Set([...slots.map(s=>s[0]),...shuffle(Object.keys(BPART).filter(k=>!slots.some(s=>s[0]===k))).slice(0,4)])]);
+ const svg=`<svg viewBox="0 0 600 230" class="bsvg" data-dropany="any"><path d="M0 170h80v60H0zM520 170h80v60h-80z" fill="#C9B79E"/><path d="M80 214q55-12 110 0t110 0 110 0 110 0V230H80z" fill="#6FB0B5"/>
+ ${slots.filter(([k])=>cur.f.includes(k)).map(([k])=>`<g class="bpc ${k===cur.last?'new':''}">${PD[bt][k]}</g>`).join('')}
+ ${slots.filter(([k])=>k===act).map(([k,lab,x,y,w,h])=>`<g data-drop="${k}" class="bslot act"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text x="300" y="${y<40?y+h+22:y-10}" text-anchor="middle">▼ ${lab}</text></g>`).join('')}</svg>`;
+ el.innerHTML=`<div class="card"><p class="q">${act?`${LT[bt].n} 조립! 반짝이는 자리에 들어갈 부재를 끌어다 놓아. (${cur.f.length}/${slots.length})`:'조립 완성! 이제 트럭을 올려 하중 시험을 하자.'}</p>
+ <div class="bwrap">${svg}</div><div class="legend"><span style="--c:#E2836F">압축 (눌리는 부재)</span><span style="--c:#5E949D">인장 (당기는 부재)</span></div>
+ <div class="tray wide">${cur.tray.map(k=>`<button class="part" data-drag="${k}" ${cur.f.includes(k)?'disabled':''}><b>${BPART[k]}</b></button>`).join('')}</div>
+ ${pvh('순서: '+slots.map(s=>BPART[s[0]]).join(' → '))}
+ <div id="fb">${cur.msg||''}</div>
+ <div class="actions">${act?'':'<button class="btn sea" id="nx">하중 시험하러 ▶</button>'}</div></div>`;
+ dragKit(el,(k,drop)=>{
+  const a=slots.find(s=>!cur.f.includes(s[0]))?.[0];
+  if(k===a&&(drop===a||drop)){cur.f.push(k);cur.last=k;SND.play('build');cur.msg=`<div class="fb good"><b>딱 맞아!</b> ${BPART[k]} 설치 완료.</div>`;if(cur.f.length===slots.length){SND.play('done');confetti(30);setFace('joy')}}
+  else{S.bridgeErr=(S.bridgeErr||0)+1;SND.play('bad');shake();cur.msg=`<div class="fb bad"><b>${slots.some(s=>s[0]===k)?'아직 그 부재 차례가 아니야!':'그 부재는 '+LT[bt].n+'에 쓰지 않아!'}</b> 지금 자리의 이름과 힘(압축·인장)을 잘 봐.</div>`;if(S.bridgeErr%3===0)pen(1,0,'조립 실수')}
+  T.buildBridge(st,el);save()});
+ if($('#nx'))$('#nx').onclick=()=>{SND.play('click');next()};
+};
+
+/* ---------- 태풍 · 엔딩 덮어쓰기 ---------- */
+const _storm=T.storm;
+T.storm=(st,el)=>{SND.play('wind');setTimeout(()=>SND.play('wind'),1200);_storm(st,el);
+ const extra=[];if(S.choices.fox==='buy')extra.push('여우에게 산 불량 철근이 녹슬어 금이 갔어');if(S.accidents)extra.push('공사 중 사고로 일정이 밀렸어');
+ if(extra.length){const r=el.querySelector('.res');if(r)r.insertAdjacentHTML('beforeend',extra.map(t=>`<div class="resline"><span class="tag b">아쉬운 점</span><span>${esc(t)}</span><span></span></div>`).join(''))}};
+T.ending=async(st,el)=>{const r=calc(S);S.rescued=r.rescued;S.ending=r.ending;S.badges=badges(S);S.done=true;if(!S.qdone.includes('storm'))S.qdone.push('storm');await save();ending()};
+function ending(){
+ const r=calc(S),face=r.rescued>=110?'go':r.rescued>=90?'thumb':r.rescued>=65?'smile':'think';const bs=S.badges&&S.badges.length?S.badges:badges(S);
+ SND.play('fanfare');confetti(60);
+ const msg={'전설의 구조대':'바람섬 주민 모두가 무사해! 너희는 진짜 전설이야.','믿음직한 구조대':'거의 모든 주민을 지켰어. 섬사람들이 너희 이름을 오래 기억할 거야.','아슬아슬 구조대':'아슬아슬했지만 많은 주민을 지켰어. 아쉬운 점을 고치면 다음엔 더 잘할 수 있어.','다시 도전 구조대':'쉽지 않은 출동이었어. 평가에서 찾은 개선점으로 다시 도전해 보자!'}[r.ending];
+ $('#app').innerHTML=`<div class="wrap">${pvbar()}${hud()}<div class="card ending">
+ <div class="mapbox small">${islandSVG()}</div>
+ <img src="${IMG(face)}" alt="기가콩" style="width:170px;margin-top:-60px;position:relative">
+ <div class="jua muted" style="font-size:20px">${PV?'교사 미리보기':`${SET.grade}-${S.cls} ${esc(S.team)} · ${esc(S.members.join(', '))}`}</div>
+ <div class="big">${r.rescued}<span style="font-size:.4em">/120명</span></div><div class="jua" style="font-size:22px">구조한 주민</div>
+ <div class="stamp">${r.ending}</div><p style="max-width:34em;margin:8px auto">${esc(msg)}</p>
+ <div class="badges">${Object.entries(BADGES).map(([k,[n,d]])=>`<div class="bdg ${bs.includes(k)?'on':''}"><b>${n}</b><small>${d}</small></div>`).join('')}</div>
+ <div class="stats"><div class="stat"><b>${S.hours}</b><span>남은 시간</span></div><div class="stat"><b>${S.budget}</b><span>남은 예산(만 원)</span></div><div class="stat"><b>${rate(S)}%</b><span>한 번에 맞힌 비율</span></div><div class="stat"><b>${r.pts}</b><span>구조 점수</span></div></div>
+ <p class="muted small" style="margin-top:18px">이 화면을 캡처해서 클래스룸에 올려 주세요. 기가콩 출동대 다음 출동에서 또 만나!</p>
+ <div class="actions" style="justify-content:center"><button class="btn ghost" onclick="App.notebook()">우리 결정 다시 보기</button><button class="btn" onclick="App.home()">${TPAGE?'선생님 현황판으로':'처음 화면으로'}</button></div></div></div>`;
+}
+
+/* ========== 선생님 페이지 (teacher.html) ========== */
+let TT={tab:'live',cls:1,teams:[],un:null,uu:null,unlock:1,sel:null,rank:null};
+function tStart(){if(DB.isTeacher())teacher();else tLogin()}
+function tLogin(){
+ tunsub();
+ $('#app').innerHTML=`<div class="tlogin"><div class="card">
+ <div class="row" style="gap:12px"><img src="${IMG('hello')}" alt="" style="width:80px"><div><h2 style="margin:0">선생님 현황판</h2><span class="muted small">기가콩 출동대 #1 바람섬 구조 대작전</span></div></div>
+ ${DB.failed?'<div class="fb bad"><b>서버에 연결하지 못했어요.</b> 인터넷을 확인하고 새로고침해 주세요.</div>':''}
+ <label class="lb" for="pw">선생님 비밀번호</label>
+ <input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password">
+ <p class="small muted" style="margin:6px 0 0">${DB.online?'한글로 쳐도, 영문 자판 그대로 쳐도 돼요.':'연습 모드라 비밀번호 확인 없이 들어가요. 아무 글자나 넣어 주세요.'}</p>
+ <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="pkeep" style="width:18px;height:18px"> 이 컴퓨터에서 계속 로그인 (선생님 컴퓨터에서만)</label>
+ <div id="pe" class="err"></div>
+ <div class="actions"><a class="btn ghost" href="index.html">학생 화면으로</a><button class="btn sea" id="pok">들어가기</button></div>
+ ${DB.online?'<p class="small muted" style="margin-top:14px">처음 한 번만: 아직 교사 계정이 없으면 <button class="btn ghost" id="pnew" style="min-height:36px;padding:4px 14px;font-size:15px">교사 계정 만들기</button></p>':''}
+ </div></div>`;
+ const go=async()=>{$('#pe').textContent='확인하는 중…';try{await DB.teacherSignIn($('#pw').value,$('#pkeep').checked);teacher()}catch(e){$('#pe').textContent=String(e)}};
+ $('#pok').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};$('#pw').focus();
+ if($('#pnew'))$('#pnew').onclick=()=>{modal(`<h3>교사 계정 만들기 (처음 한 번)</h3><p class="small muted">이 게임의 Firebase에 선생님 계정을 만들어요. 비밀번호는 Firebase 로그인 서버에만 저장되고 코드나 데이터베이스에는 남지 않아요.</p><input id="n1" type="password" placeholder="비밀번호 (6자 이상)" autocomplete="new-password"><input id="n2" type="password" placeholder="한 번 더" autocomplete="new-password" style="margin-top:8px"><div id="ne" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">닫기</button><button class="btn sea" id="nok">만들기</button></div>`);
+  $('#nok').onclick=async()=>{if($('#n1').value!==$('#n2').value){$('#ne').textContent='두 비밀번호가 서로 달라요.';return}$('#ne').textContent='만드는 중…';try{await DB.createTeacher($('#n1').value);App.close();toast('교사 계정을 만들었어요!');teacher()}catch(e){$('#ne').textContent=String(e)}}};
+}
 function tunsub(){if(TT.un){TT.un();TT.un=null}if(TT.uu){TT.uu();TT.uu=null}}
 function teacher(){
+ if(!DB.isTeacher()){tLogin();return}
  tunsub();
- TT.un=DB.listenTeams(TT.cls,ts=>{TT.teams=ts.sort((a,b)=>(b.done-a.done)||(b.ch-a.ch)||(b.step-a.step));if(TT.tab==='live')tdraw()});
- TT.uu=DB.listenUnlock(TT.cls,n=>{TT.unlock=n;if(TT.tab==='live')tdraw()});
+ TT.un=DB.listenTeams(TT.cls,ts=>{TT.teams=ts.filter(t=>t.v===2).sort((a,b)=>(b.done-a.done)||((b.qdone||[]).length-(a.qdone||[]).length));if(TT.tab==='live')tdraw()});
+ TT.uu=DB.listenUnlock(TT.cls,(n,d)=>{TT.unlock=n;TT.mute=!!(d&&d.mute);if(TT.tab==='live')tdraw()});
  tdraw();
 }
 App.tTab=t=>{TT.tab=t;TT.sel=null;if(t==='rank')App.loadRank();else tdraw()};
 App.tCls=c=>{TT.cls=c;TT.sel=null;TT.teams=[];teacher()};
 App.tUnlock=async n=>{try{await DB.setUnlock(TT.cls,n);toast(`${SET.grade}-${TT.cls}반: ${n}차시까지 열었어요`)}catch(e){toast('저장하지 못했어요')}};
+App.tMute=async v=>{try{await DB.setMute(TT.cls,v);toast(v?'이 반 효과음을 껐어요':'효과음을 켰어요')}catch(e){toast('저장하지 못했어요')}};
 App.tSel=i=>{const id=i==null?null:TT.teams[i]?.id;TT.sel=TT.sel===id?null:id;tdraw()};
-App.tOut=async()=>{tunsub();await DB.teacherSignOut();title()};
+App.tOut=async()=>{tunsub();await DB.teacherSignOut();toast('로그아웃했어요');tLogin()};
+App.pwBox=()=>{modal(`<h3>🔑 선생님 비밀번호 바꾸기</h3><p class="small muted">${DB.online?'이 게임 교사 계정의 비밀번호예요. Firebase 로그인 서버에만 저장되고, 코드나 데이터베이스에는 남지 않아요.':'연습 모드에서는 비밀번호가 없어서 바꿀 수 없어요.'}</p><input id="op" type="password" placeholder="지금 비밀번호" autocomplete="current-password"><input id="np" type="password" placeholder="새 비밀번호 (6자 이상)" autocomplete="new-password" style="margin-top:8px"><input id="np2" type="password" placeholder="새 비밀번호 한 번 더" autocomplete="new-password" style="margin-top:8px"><div id="pwm" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">닫기</button><button class="btn sea" id="pwok">바꾸기</button></div>`);
+ $('#pwok').onclick=async()=>{if($('#np').value!==$('#np2').value){$('#pwm').textContent='새 비밀번호 두 칸이 서로 달라요.';return}$('#pwm').textContent='바꾸는 중…';try{await DB.changePw($('#op').value,$('#np').value);App.close();toast('비밀번호를 바꿨어요')}catch(e){$('#pwm').textContent=String(e)}};$('#op').focus()};
 function tdraw(){
  const cs=Array.from({length:SET.classCount},(_,i)=>i+1);
  let body='';
  if(TT.tab==='live'){
   const ts=TT.teams;
   body=`<div class="card"><div class="row" style="justify-content:space-between"><div class="classes" style="flex:1;grid-template-columns:repeat(auto-fill,minmax(80px,1fr))">${cs.map(c=>`<button class="${TT.cls===c?'on':''}" onclick="App.tCls(${c})">${SET.grade}-${c}</button>`).join('')}</div></div>
-  <div class="row" style="margin-top:16px"><span class="jua" style="font-size:19px">출동 열기</span><div class="seg">${[1,2,3].map(n=>`<button class="${TT.unlock===n?'on':''}" onclick="App.tUnlock(${n})">${n}차시 (${n*2}장까지)</button>`).join('')}</div><span class="muted small">학생 화면에 바로 반영돼요</span></div></div>
+  <div class="row" style="margin-top:16px"><span class="jua" style="font-size:19px">출동 열기</span><div class="seg">${[1,2,3].map(n=>`<button class="${TT.unlock===n?'on':''}" onclick="App.tUnlock(${n})">${n}차시</button>`).join('')}</div><span class="muted small">학생 화면에 바로 반영돼요</span></div><div class="row" style="margin-top:10px"><span class="jua" style="font-size:19px">효과음</span><div class="seg"><button class="${TT.mute?'':'on'}" onclick="App.tMute(false)">켜기</button><button class="${TT.mute?'on':''}" onclick="App.tMute(true)">이 반 전체 끄기</button></div></div><p class="small muted" style="margin:8px 0 0">1차시: 출동·조사·작전 회의·자재 상점·콘크리트 실험 / 2차시: 대피소 터·삼각형·대피소 짓기·여우 장사꾼 / 3차시: 다리 설계·조립·안전 점검·두 번째 태풍</p></div>
   <div class="card" style="margin-top:14px"><h3>${SET.grade}-${TT.cls}반 진행 현황 <span class="muted small">${ts.length}개 구조대 · 실시간</span></h3>
-  ${ts.length?`<div class="scroll"><table><thead><tr><th>구조대</th><th>대원</th><th>진행</th><th>남은 시간</th><th>예산</th><th>한 번에 정답</th><th>구조 인원</th></tr></thead><tbody>${ts.map(t=>`<tr class="click" onclick="App.tSel(${ts.indexOf(t)})"><td class="jua">${esc(t.team)}</td><td class="small">${esc(t.members.join(', '))}</td><td>${t.done?'<span class="pill on">완료</span>':`${Math.min(t.ch+1,CH.length)}장 ${esc(CH[Math.min(t.ch,CH.length-1)].name)} <span class="muted small">(${t.step+1})</span>`}</td><td class="n">${t.hours}시간</td><td class="n">${t.budget}만</td><td class="n">${rate(t)}%</td><td class="n">${t.done?`<b>${t.rescued}명</b><br><span class="small muted">${esc(t.ending)}</span>`:'-'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">아직 들어온 구조대가 없어요.</p>'}
+  ${ts.length?`<div class="scroll"><table><thead><tr><th>구조대</th><th>대원</th><th>퀘스트</th><th>남은 시간</th><th>예산</th><th>한 번에 정답</th><th>구조 인원</th></tr></thead><tbody>${ts.map(t=>`<tr class="click" onclick="App.tSel(${ts.indexOf(t)})"><td class="jua">${esc(t.team)}</td><td class="small">${esc(t.members.join(', '))}</td><td>${t.done?'<span class="pill on">완료</span>':`${(t.qdone||[]).length}/${QUESTS.length} <span class="muted small">${t.qid&&QBY[t.qid]?esc(QBY[t.qid].t)+' 중':'지도'}</span><div class="bar mini"><i style="width:${(t.qdone||[]).length/QUESTS.length*100}%"></i></div>`}</td><td class="n">${t.hours}시간</td><td class="n">${t.budget}만</td><td class="n">${rate(t)}%</td><td class="n">${t.done?`<b>${t.rescued}명</b><br><span class="small muted">${esc(t.ending)}</span>`:(t.pred!=null?`<span class="muted">예상 ${t.pred}명</span>`:'-')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">아직 들어온 구조대가 없어요.</p>'}
   ${TT.sel?tdetail(ts.find(t=>t.id===TT.sel)):''}</div>`;
  }else if(TT.tab==='rank'){
   const R=TT.rank;
@@ -848,11 +1365,11 @@ function tdraw(){
   ${R?`<div class="rank">${R.map((r,i)=>`<div class="rk ${i===0&&r.avg?'first':''}"><span class="jua" style="font-size:20px">${SET.grade}-${r.c}반</span><div class="bar"><i style="width:${r.avg/120*100}%"></i></div><span class="n jua">${r.avg?r.avg.toFixed(1)+'명':'-'} <span class="small muted">(${r.done}/${r.n}팀)</span></span></div>`).join('')}</div>`:'<p>불러오는 중…</p>'}</div>`;
  }else{
   body=`<div class="card"><h3>결과 내려받기</h3><p class="muted small">모든 반의 구조대 기록(결정, 서술 답 포함)을 엑셀에서 열 수 있는 CSV 파일로 받아요.</p><div class="row"><button class="btn sea" onclick="App.csv()">CSV 내려받기</button><button class="btn ghost" onclick="App.csv(true)">표 복사하기</button></div></div>
-  <div class="card" style="margin-top:14px"><h3>비밀번호 바꾸기</h3><p class="muted small">이 게임 교사 계정의 비밀번호예요. Firebase 로그인 서버에만 저장돼요.</p><div class="row"><input id="op" type="password" placeholder="지금 비밀번호" style="max-width:220px" autocomplete="current-password"><input id="np" type="password" placeholder="새 비밀번호 (6자 이상)" style="max-width:220px" autocomplete="new-password"><button class="btn" onclick="App.pw()">바꾸기</button></div><div id="pwm" class="err"></div></div>
+  <div class="card" style="margin-top:14px"><h3>비밀번호 바꾸기</h3><p class="muted small">위쪽 🔑 비밀번호 변경 버튼에서 바꿀 수 있어요.</p><button class="btn" onclick="App.pwBox()">🔑 비밀번호 변경</button></div>
   <div class="card" style="margin-top:14px"><h3>반 기록 지우기</h3><p class="muted small">새 학기나 다시 시작할 때 써요. 선택한 반의 구조대 기록이 모두 지워지고 되돌릴 수 없어요.</p><div class="row"><select id="dc" style="max-width:160px">${cs.map(c=>`<option value="${c}">${SET.grade}-${c}반</option>`).join('')}</select><button class="btn coral" onclick="App.delCls()">이 반 기록 지우기</button></div></div>
   <p class="muted small" style="margin-top:14px">${DB.online?'서버(Firebase)에 연결되어 있어요.':'지금은 연습 모드예요. firebase-config.js에 설정을 넣으면 서버에 저장돼요.'}</p>`;
  }
- $('#app').innerHTML=`<div class="wrap"><div class="row" style="justify-content:space-between"><div class="row"><img src="${IMG('basic')}" alt="" style="width:64px"><div><h2 style="margin:0">선생님 현황판</h2><span class="muted small">기가콩 출동대 #1 바람섬 구조 대작전</span></div></div><div class="row"><button class="pill ${DB.online?'on':'off'}" onclick="App.modeInfo()" title="눌러서 설명 보기">${DB.online?'서버 연결됨':'연습 모드'} ⓘ</button><button class="btn" onclick="App.preview()">정답 미리보기</button><button class="btn ghost" onclick="App.tOut()">나가기</button></div></div>
+ $('#app').innerHTML=`<div class="wrap"><div class="row" style="justify-content:space-between"><div class="row"><img src="${IMG('basic')}" alt="" style="width:64px"><div><h2 style="margin:0">선생님 현황판</h2><span class="muted small">기가콩 출동대 #1 바람섬 구조 대작전</span></div></div><div class="row"><button class="pill ${DB.online?'on':'off'}" onclick="App.modeInfo()" title="눌러서 설명 보기">${DB.online?'서버 연결됨':'연습 모드'} ⓘ</button><button class="btn" onclick="App.preview()">정답 미리보기</button><button class="btn ghost" onclick="App.pwBox()">🔑 비밀번호 변경</button><a class="btn ghost" href="index.html" target="_blank" rel="noopener">학생 화면 ↗</a><button class="btn ghost" onclick="App.tOut()">로그아웃</button></div></div>
  <div class="tabs">${[['live','진행 현황'],['rank','반 대항전'],['set','설정·내려받기']].map(([k,n])=>`<button class="${TT.tab===k?'on':''}" onclick="App.tTab('${k}')">${n}</button>`).join('')}</div>${body}</div>`;
 }
 function tdetail(t){
@@ -860,27 +1377,25 @@ function tdetail(t){
  const ch=Object.entries(t.choices||{}).map(([k,v])=>`<dt>${esc(SH[k]||k)}</dt><dd>${esc(LABEL[k]?.o[v]||v)}</dd>`).join('');
  const an=Object.entries(WQ).map(([k,q])=>`<dt>${esc(SH[k]||k)}</dt><dd>${t.answers?.[k]?esc(t.answers[k]):'<span class="muted">아직</span>'}</dd>`).join('');
  return `<div class="detail card" style="background:var(--yel2)"><div class="row" style="justify-content:space-between"><h3>${esc(t.team)} 상세 기록</h3><div class="row"><button class="btn ghost" onclick="App.tSel(null)">닫기</button><button class="btn coral" onclick="App.delTeam()">이 구조대 삭제</button></div></div>
- <p class="small muted">틀린 횟수 ${t.wrong||0}회 · 콘크리트 한 번에 성공 ${t.mixGood?'O':'X'} · 위험 요소 한 번에 찾기 ${t.hazardFirst?'O':'X'}</p>
+ <p class="small muted">틀린 횟수 ${t.wrong||0}회 · 콘크리트 한 번에 성공 ${t.mixGood?'O':'X'} · 위험 요소 한 번에 찾기 ${t.hazardFirst?'O':'X'} · 다리 조립 실수 ${t.bridgeErr||0}회 · 공사 사고 ${t.accidents||0}회</p>${t.workers?`<p class="small">일꾼 배치: 시공 ${t.workers.build} · 운반 ${t.workers.carry} · 안전 ${t.workers.guard}${t.workers.edu?' · 안전 교육 O':''} → 공사 ${t.shelterHours}시간</p>`:''}${(t.badges||[]).length?`<p class="small">배지: ${t.badges.map(b=>BADGES[b]?.[0]||b).join(', ')}</p>`:''}<p class="small">완료한 퀘스트: ${(t.qdone||[]).map(q=>QBY[q]?.t||q).join(', ')||'없음'}</p>
  ${(t.evLog||[]).length?`<h3 style="margin-top:12px">돌발 사건 대처</h3><dl>${t.evLog.map(x=>`<dd>${esc(x)}</dd>`).join('')}</dl>`:''}${(t.speed||[]).length?`<p class="small">스피드 라운드 맞힘: ${t.speed.join(' / ')}개</p>`:''}<h3 style="margin-top:12px">결정</h3><dl>${ch||'<dd class="muted">아직 없음</dd>'}</dl><h3 style="margin-top:16px">서술 답</h3><dl>${an}</dl></div>`;
 }
 App.delTeam=()=>{const id=TT.sel,t=TT.teams.find(x=>x.id===id);modal(`<h3>구조대 삭제</h3><p><b>${esc(t?.team)}</b> 기록을 지울까요? 되돌릴 수 없어요.</p><div class="actions"><button class="btn ghost" onclick="App.close()">취소</button><button class="btn coral" id="dok">삭제</button></div>`);$('#dok').onclick=async()=>{await DB.delTeam(id);TT.sel=null;App.close();toast('삭제했어요')}};
 App.delCls=()=>{const c=+$('#dc').value;modal(`<h3>${SET.grade}-${c}반 기록 지우기</h3><p>확인을 위해 아래 칸에 <b>삭제</b>라고 적어 주세요.</p><input id="dcf" autocomplete="off"><div id="dce" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">취소</button><button class="btn coral" id="dok">모두 지우기</button></div>`);$('#dok').onclick=async()=>{if($('#dcf').value.trim()!=='삭제'){$('#dce').textContent='"삭제"라고 적어 주세요.';return}const all=(await DB.allTeams()).filter(t=>t.cls===c);for(const t of all)await DB.delTeam(t.id);await DB.setUnlock(c,1);App.close();toast(`${all.length}개 구조대 기록을 지웠어요`)}};
-App.modeInfo=()=>modal(DB.online?`<h3>서버 연결됨</h3><p>Firebase에 연결되어 있어요. 모든 학생 노트북의 기록이 이 현황판에 실시간으로 모여요.</p><div class="actions"><button class="btn" onclick="App.close()">확인</button></div>`:`<h3>지금은 연습 모드예요</h3><p>이 표시는 버튼이 아니라 <b>지금 상태</b>를 알려 주는 표시예요.</p><ul><li>기록이 <b>이 브라우저에만</b> 저장돼요.</li><li>다른 학생 노트북의 기록은 여기 보이지 않아요.</li><li>모든 장이 열려 있어서 미리 해 보기 좋아요.</li></ul><p><b>서버 모드로 바꾸려면</b> <code>firebase-config.js</code> 파일에 Firebase 설정값을 넣고 GitHub에 올리면 돼요. 그러면 이 표시가 초록색 '서버 연결됨'으로 바뀌어요.</p><div class="actions"><button class="btn" onclick="App.close()">알겠어요</button></div>`);
-App.pw=async()=>{$('#pwm').textContent='바꾸는 중…';try{await DB.changePw($('#op').value,$('#np').value);$('#op').value='';$('#np').value='';$('#pwm').textContent='';toast('비밀번호를 바꿨어요')}catch(e){$('#pwm').textContent=String(e)}};
-App.loadRank=async()=>{TT.tab='rank';TT.rank=null;tdraw();let all=[];try{all=await DB.allTeams()}catch(e){toast('불러오지 못했어요')}const R=Array.from({length:SET.classCount},(_,i)=>{const c=i+1,ts=all.filter(t=>t.cls===c),d=ts.filter(t=>t.done);return{c,n:ts.length,done:d.length,avg:d.length?d.reduce((s,t)=>s+t.rescued,0)/d.length:0}}).sort((a,b)=>b.avg-a.avg);TT.rank=R;if(TT.tab==='rank')tdraw()};
+App.modeInfo=()=>modal(DB.online?`<h3>서버 연결됨</h3><p>Firebase에 연결되어 있어요. 모든 학생 노트북의 기록이 이 현황판에 실시간으로 모여요.</p><div class="actions"><button class="btn" onclick="App.close()">확인</button></div>`:`<h3>지금은 연습 모드예요</h3><p>이 표시는 버튼이 아니라 <b>지금 상태</b>를 알려 주는 표시예요.</p><ul><li>기록이 <b>이 브라우저에만</b> 저장돼요.</li><li>다른 학생 노트북의 기록은 여기 보이지 않아요.</li><li>모든 퀘스트가 열려 있어서 미리 해 보기 좋아요.</li></ul><p><b>서버 모드로 바꾸려면</b> <code>firebase-config.js</code> 파일에 Firebase 설정값을 넣고 GitHub에 올리면 돼요. 그러면 이 표시가 초록색 '서버 연결됨'으로 바뀌어요.</p><div class="actions"><button class="btn" onclick="App.close()">알겠어요</button></div>`);
+App.loadRank=async()=>{TT.tab='rank';TT.rank=null;tdraw();let all=[];try{all=await DB.allTeams()}catch(e){toast('불러오지 못했어요')}const R=Array.from({length:SET.classCount},(_,i)=>{const c=i+1,ts=all.filter(t=>t.v===2).filter(t=>t.cls===c),d=ts.filter(t=>t.done);return{c,n:ts.length,done:d.length,avg:d.length?d.reduce((s,t)=>s+t.rescued,0)/d.length:0}}).sort((a,b)=>b.avg-a.avg);TT.rank=R;if(TT.tab==='rank')tdraw()};
 App.csv=async copy=>{
- const all=(await DB.allTeams()).sort((a,b)=>a.cls-b.cls||a.team.localeCompare(b.team));
+ const all=(await DB.allTeams()).filter(t=>t.v===2).sort((a,b)=>a.cls-b.cls||a.team.localeCompare(b.team));
  const dk=Object.keys(LABEL),wk=Object.keys(WQ);
- const head=['반','구조대','대원','진행','완료','남은시간','남은예산','한번에정답(%)','틀린횟수','구조인원','엔딩',...dk.map(k=>SH[k]||k),'미래 기술',...wk.map(k=>SH[k]||k)];
- const rows=all.map(t=>[`${SET.grade}-${t.cls}`,t.team,t.members.join(' '),t.done?'완료':`${t.ch+1}장`,t.done?'O':'X',t.hours,t.budget,rate(t),t.wrong||0,t.rescued??'',t.ending??'',...dk.map(k=>LABEL[k].o[t.choices?.[k]]||''),t.choices?.future||'',...wk.map(k=>t.answers?.[k]||'')]);
+ const head=['반','구조대','대원','퀘스트','완료','남은시간','남은예산','한번에정답(%)','틀린횟수','구조인원','엔딩',...dk.map(k=>SH[k]||k),'미래 기술','배지','다리조립실수','공사사고',...wk.map(k=>SH[k]||k)];
+ const rows=all.map(t=>[`${SET.grade}-${t.cls}`,t.team,t.members.join(' '),t.done?'완료':`${(t.qdone||[]).length}/${QUESTS.length}`,t.done?'O':'X',t.hours,t.budget,rate(t),t.wrong||0,t.rescued??'',t.ending??'',...dk.map(k=>LABEL[k].o[t.choices?.[k]]||''),t.choices?.future||'',(t.badges||[]).map(b=>BADGES[b]?.[0]||b).join(' '),t.bridgeErr||0,t.accidents||0,...wk.map(k=>t.answers?.[k]||'')]);
  if(copy){const tsv=[head,...rows].map(r=>r.map(v=>String(v).replace(/[\t\n]/g,' ')).join('\t')).join('\n');try{await navigator.clipboard.writeText(tsv);toast('복사했어요. 엑셀에 붙여 넣으세요')}catch(e){toast('복사하지 못했어요')}return}
  const csv='﻿'+[head,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`바람섬_결과_${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();a.remove();
 };
 
-/* ========== 시작 ========== */
-window.__gk={get S(){return S},CH};
-(async()=>{await DB.init();title()})();
+window.__gk={get S(){return S},CH,QUESTS,get cur(){return cur}};
+(async()=>{await DB.init();if(TPAGE)tStart();else title()})();
 }
 </script>
 </body>
