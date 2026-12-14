@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 학생: 익명 로그인 / 선생님: 교사 계정(teacher@zzzzang78.github.io) 로그인
+    function signedIn() { return request.auth != null; }
+    function isTeacher() { return signedIn() && request.auth.token.email == 'teacher@zzzzang78.github.io'; }
+
+    // 구조대 기록: 학생은 쓰기, 지우기는 선생님만
+    match /gk1_teams/{id} {
+      allow read, create, update: if signedIn();
+      allow delete: if isTeacher();
+    }
+    // 반별 차시 열기·효과음: 선생님만 바꿈
+    match /gk1_classes/{c} {
+      allow read: if signedIn();
+      allow write: if isTeacher();
+    }
+    // 그 밖의 모든 자리(예전 비밀번호 저장 자리 포함)는 아무도 못 읽고 못 씀
+  }
+}

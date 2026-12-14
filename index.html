@@ -235,7 +235,17 @@ const ICON={
 /* ========== 저장소 ========== */
 const V='https://www.gstatic.com/firebasejs/10.12.2/';
 const DB={online:false,
- async init(){const c=window.FIREBASE_CONFIG||{};if(!c.projectId)return;try{const A=await import(V+'firebase-app.js');const F=await import(V+'firebase-firestore.js');this.db=F.getFirestore(A.initializeApp(c));this.F=F;this.online=true}catch(e){this.failed=true;console.warn('서버 연결 실패',e)}},
+ /* 학생: 익명 로그인 / 선생님: 교사 계정 로그인. 비밀번호는 Firebase 로그인 서버만 알아요. */
+ TEMAIL:'teacher@zzzzang78.github.io',
+ async init(){const c=window.FIREBASE_CONFIG||{};if(!c.projectId)return;try{const A=await import(V+'firebase-app.js');const F=await import(V+'firebase-firestore.js');const U=await import(V+'firebase-auth.js');const app=A.initializeApp(c);this.db=F.getFirestore(app);this.F=F;this.U=U;this.auth=U.getAuth(app);
+  await new Promise(res=>{let done=false;U.onAuthStateChanged(this.auth,u=>{if(u){if(!done){done=true;res()}return}U.signInAnonymously(this.auth).catch(e=>{console.warn('익명 로그인 실패',e);if(!done){done=true;res()}})})});
+  this.online=true}catch(e){this.failed=true;console.warn('서버 연결 실패',e)}},
+ isTeacher(){if(!this.online)return sessionStorage.getItem('gk1_local_t')==='1';const u=this.auth.currentUser;return !!(u&&u.email&&u.email.toLowerCase()===this.TEMAIL)},
+ authMsg(e){const c=(e&&e.code)||'';if(/wrong-password|invalid-credential|invalid-login-credentials|user-not-found/.test(c))return '비밀번호가 달라요.';if(/too-many-requests/.test(c))return '시도가 너무 많아요. 잠시 뒤에 다시 해 주세요.';if(/email-already-in-use/.test(c))return '교사 계정이 이미 있어요. 로그인해 주세요.';if(/weak-password/.test(c))return '비밀번호는 6자 이상이어야 해요.';if(/operation-not-allowed/.test(c))return 'Firebase에서 이메일 로그인이 꺼져 있어요.';if(/network/.test(c))return '인터넷 연결을 확인해 주세요.';return '로그인하지 못했어요. ('+(c||e)+')'},
+ async teacherSignIn(pw,keep){if(!pw)throw '비밀번호를 넣어 주세요.';if(!this.online){sessionStorage.setItem('gk1_local_t','1');return}const U=this.U;try{await U.setPersistence(this.auth,keep?U.browserLocalPersistence:U.browserSessionPersistence);await U.signInWithEmailAndPassword(this.auth,this.TEMAIL,gkKeys(pw))}catch(e){throw this.authMsg(e)}},
+ async createTeacher(pw){if(gkKeys(pw).length<6)throw '비밀번호는 6자 이상이어야 해요.';const U=this.U;try{await U.setPersistence(this.auth,U.browserSessionPersistence);await U.createUserWithEmailAndPassword(this.auth,this.TEMAIL,gkKeys(pw))}catch(e){throw this.authMsg(e)}},
+ async teacherSignOut(){if(!this.online){sessionStorage.removeItem('gk1_local_t');return}try{await this.U.signOut(this.auth);await this.U.signInAnonymously(this.auth)}catch(e){}},
+ async changePw(cur,nw){if(!this.online)throw '연습 모드에서는 바꿀 수 없어요.';const U=this.U,u=this.auth.currentUser;if(!u||!this.isTeacher())throw '먼저 로그인해 주세요.';if(gkKeys(nw).length<6)throw '새 비밀번호는 6자 이상이어야 해요.';try{await U.reauthenticateWithCredential(u,U.EmailAuthProvider.credential(this.TEMAIL,gkKeys(cur)))}catch(e){throw '지금 비밀번호가 달라요.'}try{await U.updatePassword(u,gkKeys(nw))}catch(e){throw this.authMsg(e)}},
  L(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},
  S(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
  ping(){dispatchEvent(new Event('gk-local'))},
@@ -247,9 +257,12 @@ const DB={online:false,
  async allTeams(){if(this.online){const s=await this.F.getDocs(this.F.collection(this.db,'gk1_teams'));return s.docs.map(d=>d.data())}return Object.values(this.L('gk1_teams',{}))},
  listenUnlock(cls,cb){if(this.online)return this.F.onSnapshot(this.d('gk1_classes',cls),s=>cb(s.exists()?(s.data().unlocked||1):1));const f=()=>cb(this.L('gk1_unlock',{})[cls]||3);f();addEventListener('gk-local',f);return()=>removeEventListener('gk-local',f)},
  async setUnlock(cls,n){if(this.online)await this.F.setDoc(this.d('gk1_classes',cls),{unlocked:n});else{const m=this.L('gk1_unlock',{});m[cls]=n;this.S('gk1_unlock',m);this.ping()}},
- async getPw(){if(this.online){const s=await this.F.getDoc(this.d('gk1_settings','teacher'));return s.exists()?s.data().pw:'0000'}return this.L('gk1_pw','0000')},
- async setPw(p){if(this.online)await this.F.setDoc(this.d('gk1_settings','teacher'),{pw:p});else this.S('gk1_pw',p)}
+ _end:0
 };
+/* 한글로 치든 영문 자판으로 치든 같은 비밀번호가 되도록: 한글 → 두벌식 자판 글자 → 소문자 */
+const GK_CHO='r R s e E f a q Q t T d w W c z x v g'.split(' '),GK_JUNG='k o i O j p u P h hk ho hl y n nj np nl b m ml l'.split(' '),GK_JONG=' r R rt s sw sg e f fr fa fq ft fx fv fg a q qt t T d w c z x v g'.split(' ');
+const GK_COMPAT={'ㄱ':'r','ㄲ':'R','ㄳ':'rt','ㄴ':'s','ㄵ':'sw','ㄶ':'sg','ㄷ':'e','ㄸ':'E','ㄹ':'f','ㄺ':'fr','ㄻ':'fa','ㄼ':'fq','ㄽ':'ft','ㄾ':'fx','ㄿ':'fv','ㅀ':'fg','ㅁ':'a','ㅂ':'q','ㅃ':'Q','ㅄ':'qt','ㅅ':'t','ㅆ':'T','ㅇ':'d','ㅈ':'w','ㅉ':'W','ㅊ':'c','ㅋ':'z','ㅌ':'x','ㅍ':'v','ㅎ':'g','ㅏ':'k','ㅐ':'o','ㅑ':'i','ㅒ':'O','ㅓ':'j','ㅔ':'p','ㅕ':'u','ㅖ':'P','ㅗ':'h','ㅘ':'hk','ㅙ':'ho','ㅚ':'hl','ㅛ':'y','ㅜ':'n','ㅝ':'nj','ㅞ':'np','ㅟ':'nl','ㅠ':'b','ㅡ':'m','ㅢ':'ml','ㅣ':'l'};
+function gkKeys(pw){let o='';for(const ch of String(pw)){const c=ch.charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3){const k=c-0xAC00;o+=GK_CHO[Math.floor(k/588)]+GK_JUNG[Math.floor((k%588)/28)]+GK_JONG[k%28]}else o+=GK_COMPAT[ch]||ch}return o.replace(/\s+/g,'').toLowerCase()}
 
 /* ========== 그림 ========== */
 const MAYOR=`<img src="https://zzzzang78.github.io/gigakong/img/grandma.png" alt="바람섬 이장님" style="width:100%;max-width:200px">`;
@@ -799,7 +812,13 @@ function ending(){
 
 /* ========== 선생님 화면 ========== */
 let TT={tab:'live',cls:1,teams:[],un:null,uu:null,unlock:1,sel:null,rank:null};
-App.teacher=()=>{modal(`<h3>선생님 화면</h3><p class="muted small">처음 비밀번호는 0000이에요. 들어가서 꼭 바꿔 주세요.</p><input id="pw" type="password" placeholder="비밀번호" autocomplete="off"><div id="pe" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">닫기</button><button class="btn sea" id="pok">들어가기</button></div>`);const go=async()=>{let p;try{p=await DB.getPw()}catch(e){$('#pe').textContent='서버에 연결하지 못했어요.';return}if($('#pw').value===String(p)){App.close();teacher()}else $('#pe').textContent='비밀번호가 달라요.'};$('#pok').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};$('#pw').focus()};
+App.teacher=()=>{if(DB.isTeacher()){teacher();return}
+ modal(`<h3>선생님 화면</h3><p class="muted small">${DB.online?'선생님 비밀번호를 넣어 주세요. 한글로 쳐도, 영문 자판 그대로 쳐도 돼요.':'연습 모드라 비밀번호 확인 없이 들어가요. 아무 글자나 넣어 주세요.'}</p><input id="pw" type="password" placeholder="비밀번호" autocomplete="off"><label class="small" style="display:flex;gap:6px;align-items:center;margin-top:10px"><input type="checkbox" id="pkeep" style="width:18px;height:18px"> 이 컴퓨터에서 계속 로그인 (선생님 컴퓨터에서만)</label><div id="pe" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">닫기</button><button class="btn sea" id="pok">들어가기</button></div>${DB.online?'<p class="small muted" style="margin-top:12px">처음 한 번만: 아직 교사 계정이 없으면 <button class="btn ghost" id="pnew" style="min-height:36px;padding:4px 14px;font-size:15px">교사 계정 만들기</button></p>':''}`);
+ const go=async()=>{$('#pe').textContent='확인하는 중…';try{await DB.teacherSignIn($('#pw').value,$('#pkeep').checked);App.close();teacher()}catch(e){$('#pe').textContent=String(e)}};
+ $('#pok').onclick=go;$('#pw').onkeydown=e=>{if(e.key==='Enter')go()};$('#pw').focus();
+ if($('#pnew'))$('#pnew').onclick=()=>{modal(`<h3>교사 계정 만들기 (처음 한 번)</h3><p class="small muted">이 게임의 Firebase에 선생님 계정을 만들어요. 비밀번호는 Firebase 로그인 서버에만 저장되고 코드나 데이터베이스에는 남지 않아요.</p><input id="n1" type="password" placeholder="비밀번호" autocomplete="new-password"><input id="n2" type="password" placeholder="한 번 더" autocomplete="new-password" style="margin-top:8px"><div id="ne" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">닫기</button><button class="btn sea" id="nok">만들기</button></div>`);
+  $('#nok').onclick=async()=>{if($('#n1').value!==$('#n2').value){$('#ne').textContent='두 비밀번호가 서로 달라요.';return}$('#ne').textContent='만드는 중…';try{await DB.createTeacher($('#n1').value);App.close();toast('교사 계정을 만들었어요!');teacher()}catch(e){$('#ne').textContent=String(e)}}};
+};
 function tunsub(){if(TT.un){TT.un();TT.un=null}if(TT.uu){TT.uu();TT.uu=null}}
 function teacher(){
  tunsub();
@@ -811,7 +830,7 @@ App.tTab=t=>{TT.tab=t;TT.sel=null;if(t==='rank')App.loadRank();else tdraw()};
 App.tCls=c=>{TT.cls=c;TT.sel=null;TT.teams=[];teacher()};
 App.tUnlock=async n=>{try{await DB.setUnlock(TT.cls,n);toast(`${SET.grade}-${TT.cls}반: ${n}차시까지 열었어요`)}catch(e){toast('저장하지 못했어요')}};
 App.tSel=i=>{const id=i==null?null:TT.teams[i]?.id;TT.sel=TT.sel===id?null:id;tdraw()};
-App.tOut=()=>{tunsub();title()};
+App.tOut=async()=>{tunsub();await DB.teacherSignOut();title()};
 function tdraw(){
  const cs=Array.from({length:SET.classCount},(_,i)=>i+1);
  let body='';
@@ -829,7 +848,7 @@ function tdraw(){
   ${R?`<div class="rank">${R.map((r,i)=>`<div class="rk ${i===0&&r.avg?'first':''}"><span class="jua" style="font-size:20px">${SET.grade}-${r.c}반</span><div class="bar"><i style="width:${r.avg/120*100}%"></i></div><span class="n jua">${r.avg?r.avg.toFixed(1)+'명':'-'} <span class="small muted">(${r.done}/${r.n}팀)</span></span></div>`).join('')}</div>`:'<p>불러오는 중…</p>'}</div>`;
  }else{
   body=`<div class="card"><h3>결과 내려받기</h3><p class="muted small">모든 반의 구조대 기록(결정, 서술 답 포함)을 엑셀에서 열 수 있는 CSV 파일로 받아요.</p><div class="row"><button class="btn sea" onclick="App.csv()">CSV 내려받기</button><button class="btn ghost" onclick="App.csv(true)">표 복사하기</button></div></div>
-  <div class="card" style="margin-top:14px"><h3>비밀번호 바꾸기</h3><div class="row"><input id="np" type="password" placeholder="새 비밀번호 (4자 이상)" style="max-width:280px" autocomplete="new-password"><button class="btn" onclick="App.pw()">바꾸기</button></div><div id="pwm" class="err"></div></div>
+  <div class="card" style="margin-top:14px"><h3>비밀번호 바꾸기</h3><p class="muted small">이 게임 교사 계정의 비밀번호예요. Firebase 로그인 서버에만 저장돼요.</p><div class="row"><input id="op" type="password" placeholder="지금 비밀번호" style="max-width:220px" autocomplete="current-password"><input id="np" type="password" placeholder="새 비밀번호 (6자 이상)" style="max-width:220px" autocomplete="new-password"><button class="btn" onclick="App.pw()">바꾸기</button></div><div id="pwm" class="err"></div></div>
   <div class="card" style="margin-top:14px"><h3>반 기록 지우기</h3><p class="muted small">새 학기나 다시 시작할 때 써요. 선택한 반의 구조대 기록이 모두 지워지고 되돌릴 수 없어요.</p><div class="row"><select id="dc" style="max-width:160px">${cs.map(c=>`<option value="${c}">${SET.grade}-${c}반</option>`).join('')}</select><button class="btn coral" onclick="App.delCls()">이 반 기록 지우기</button></div></div>
   <p class="muted small" style="margin-top:14px">${DB.online?'서버(Firebase)에 연결되어 있어요.':'지금은 연습 모드예요. firebase-config.js에 설정을 넣으면 서버에 저장돼요.'}</p>`;
  }
@@ -847,7 +866,7 @@ function tdetail(t){
 App.delTeam=()=>{const id=TT.sel,t=TT.teams.find(x=>x.id===id);modal(`<h3>구조대 삭제</h3><p><b>${esc(t?.team)}</b> 기록을 지울까요? 되돌릴 수 없어요.</p><div class="actions"><button class="btn ghost" onclick="App.close()">취소</button><button class="btn coral" id="dok">삭제</button></div>`);$('#dok').onclick=async()=>{await DB.delTeam(id);TT.sel=null;App.close();toast('삭제했어요')}};
 App.delCls=()=>{const c=+$('#dc').value;modal(`<h3>${SET.grade}-${c}반 기록 지우기</h3><p>확인을 위해 아래 칸에 <b>삭제</b>라고 적어 주세요.</p><input id="dcf" autocomplete="off"><div id="dce" class="err"></div><div class="actions"><button class="btn ghost" onclick="App.close()">취소</button><button class="btn coral" id="dok">모두 지우기</button></div>`);$('#dok').onclick=async()=>{if($('#dcf').value.trim()!=='삭제'){$('#dce').textContent='"삭제"라고 적어 주세요.';return}const all=(await DB.allTeams()).filter(t=>t.cls===c);for(const t of all)await DB.delTeam(t.id);await DB.setUnlock(c,1);App.close();toast(`${all.length}개 구조대 기록을 지웠어요`)}};
 App.modeInfo=()=>modal(DB.online?`<h3>서버 연결됨</h3><p>Firebase에 연결되어 있어요. 모든 학생 노트북의 기록이 이 현황판에 실시간으로 모여요.</p><div class="actions"><button class="btn" onclick="App.close()">확인</button></div>`:`<h3>지금은 연습 모드예요</h3><p>이 표시는 버튼이 아니라 <b>지금 상태</b>를 알려 주는 표시예요.</p><ul><li>기록이 <b>이 브라우저에만</b> 저장돼요.</li><li>다른 학생 노트북의 기록은 여기 보이지 않아요.</li><li>모든 장이 열려 있어서 미리 해 보기 좋아요.</li></ul><p><b>서버 모드로 바꾸려면</b> <code>firebase-config.js</code> 파일에 Firebase 설정값을 넣고 GitHub에 올리면 돼요. 그러면 이 표시가 초록색 '서버 연결됨'으로 바뀌어요.</p><div class="actions"><button class="btn" onclick="App.close()">알겠어요</button></div>`);
-App.pw=async()=>{const v=$('#np').value.trim();if(v.length<4){$('#pwm').textContent='4자 이상으로 정해 주세요.';return}await DB.setPw(v);$('#np').value='';$('#pwm').textContent='';toast('비밀번호를 바꿨어요')};
+App.pw=async()=>{$('#pwm').textContent='바꾸는 중…';try{await DB.changePw($('#op').value,$('#np').value);$('#op').value='';$('#np').value='';$('#pwm').textContent='';toast('비밀번호를 바꿨어요')}catch(e){$('#pwm').textContent=String(e)}};
 App.loadRank=async()=>{TT.tab='rank';TT.rank=null;tdraw();let all=[];try{all=await DB.allTeams()}catch(e){toast('불러오지 못했어요')}const R=Array.from({length:SET.classCount},(_,i)=>{const c=i+1,ts=all.filter(t=>t.cls===c),d=ts.filter(t=>t.done);return{c,n:ts.length,done:d.length,avg:d.length?d.reduce((s,t)=>s+t.rescued,0)/d.length:0}}).sort((a,b)=>b.avg-a.avg);TT.rank=R;if(TT.tab==='rank')tdraw()};
 App.csv=async copy=>{
  const all=(await DB.allTeams()).sort((a,b)=>a.cls-b.cls||a.team.localeCompare(b.team));
